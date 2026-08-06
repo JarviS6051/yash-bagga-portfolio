@@ -1,0 +1,15 @@
+export const siteConfig = {
+  name: "Yash Bagga",
+  title: "Yash Bagga — Backend Engineer",
+  description:
+    "Backend-first software engineer building reliable Go APIs, PostgreSQL systems, durable workers, and production mobile products.",
+  canonicalUrl: "https://my-portfolio-rose-nine-39.vercel.app",
+  email: "yashb150603@gmail.com",
+  resumeUrl: "/resume/Yash_Bagga_Resume.pdf",
+  navigation: [
+    { label: "Work", href: "/#work" },
+    { label: "Experience", href: "/#experience" },
+    { label: "Stack", href: "/#stack" },
+    { label: "About", href: "/#about" },
+  ],
+} as const;
