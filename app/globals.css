@@ -2012,7 +2012,7 @@ a {
   position: relative;
   display: inline-block;
   color: var(--mint);
-  text-align: left;
+  text-align: center;
   white-space: nowrap;
 }
 .rotating-words__word {
@@ -3080,7 +3080,6 @@ a {
   }
   .rotating-words {
     display: block;
-    min-width: 0 !important;
     text-align: center;
   }
   .wm-hero__support > p {

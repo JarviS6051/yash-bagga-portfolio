@@ -1,15 +1,11 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 export function RotatingWords({ words }: { words: string[] }) {
   const [index, setIndex] = useState(0);
   const prefersReducedMotion = useReducedMotion();
-  const width = useMemo(
-    () => Math.max(...words.map((word) => word.length)),
-    [words],
-  );
 
   useEffect(() => {
     if (prefersReducedMotion || words.length < 2) return;
@@ -21,7 +17,7 @@ export function RotatingWords({ words }: { words: string[] }) {
   }, [prefersReducedMotion, words.length]);
 
   return (
-    <span className="rotating-words" style={{ minWidth: `${width}ch` }}>
+    <span className="rotating-words">
       <AnimatePresence initial={false} mode="wait">
         <motion.span
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
