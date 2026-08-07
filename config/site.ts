@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "Yash Bagga",
-  title: "Yash Bagga — Backend Engineer",
+  title: "Yash Bagga — Software Engineer Portfolio",
   description:
     "Backend-first software engineer building reliable Go APIs, PostgreSQL systems, durable workers, and production mobile products.",
   canonicalUrl: "https://yash-bagga-backend-portfolio-lac.vercel.app",
