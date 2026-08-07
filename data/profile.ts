@@ -5,8 +5,7 @@ export const profile: Profile = {
   initials: "YB",
   role: "Backend-first software engineer",
   headline: "I build backend systems that stay correct in the real world.",
-  supportingLine:
-    "Go, PostgreSQL, durable workers, and cloud infrastructure — backed by production mobile delivery.",
+  heroTerms: ["reliability", "recovery", "scale", "real users"],
   biography: [
     "I’m a Delhi Technological University graduate who builds reliable APIs, database-backed systems, and production-ready applications.",
     "At Kumpanio, I own marketplace workflows spanning onboarding, KYC, bookings, payments, and real-time messaging. I’m looking for backend engineering roles focused on Go, PostgreSQL, APIs, cloud systems, and reliability.",

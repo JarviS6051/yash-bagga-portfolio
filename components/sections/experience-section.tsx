@@ -1,71 +1,63 @@
 import { Reveal } from "@/components/motion/reveal";
 import { Badge } from "@/components/ui/badge";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { TechnicalFrame } from "@/components/ui/technical-frame";
+import { homepageCopy } from "@/data/content";
 import { experience } from "@/data/experience";
 
 export function ExperienceSection() {
   return (
-    <section className="section section--muted" id="experience">
+    <section className="wm-section wm-experience" id="experience">
       <div className="shell">
-        <Reveal>
-          <SectionHeading
-            eyebrow="02 / Production experience"
-            title="Ownership across the stack."
-            description="From identity and data models to the product flows that users actually touch."
-          />
+        <Reveal className="wm-section__intro">
+          <p className="eyebrow">{homepageCopy.experience.eyebrow}</p>
+          <h2>{homepageCopy.experience.title}</h2>
+          <p>{homepageCopy.experience.description}</p>
         </Reveal>
-        <div className="experience-list">
+        <div className="wm-experience__list">
           {experience.map((item, index) => (
-            <Reveal
-              className="experience-item"
-              delay={index * 0.07}
-              key={`${item.employer}-${item.role}`}
-            >
-              <div className="experience-item__rail">
-                <span
-                  className={
-                    item.current
-                      ? "experience-dot experience-dot--current"
-                      : "experience-dot"
-                  }
-                />
-                <span>{String(index + 1).padStart(2, "0")}</span>
-              </div>
-              <div className="experience-item__heading">
-                <p>{item.period}</p>
-                <h3>{item.role}</h3>
-                <span>
-                  {item.employer} · {item.location}
-                </span>
-              </div>
-              <div className="experience-item__body">
-                <p>{item.summary}</p>
-                <ul>
-                  {item.achievements.map((achievement) => (
-                    <li key={achievement}>{achievement}</li>
-                  ))}
-                </ul>
-                <div className="tag-list">
-                  {item.technologies.map((item) => (
-                    <Badge key={item}>{item}</Badge>
-                  ))}
+            <Reveal delay={index * 0.1} key={`${item.employer}-${item.role}`}>
+              <TechnicalFrame
+                accent={item.current ? "mint" : "coral"}
+                className="wm-experience__item"
+                index={`0${index + 1}`}
+                label={item.current ? "[ ACTIVE ROLE ]" : "[ SHIPPED ROLE ]"}
+              >
+                <div className="wm-experience__identity">
+                  <span>{item.period}</span>
+                  <h3>{item.role}</h3>
+                  <p>
+                    {item.employer} · {item.location}
+                  </p>
                 </div>
-                {item.links.length > 0 ? (
-                  <div className="inline-links">
-                    {item.links.map((link) => (
-                      <a
-                        href={link.href}
-                        key={link.href}
-                        rel="noreferrer"
-                        target="_blank"
-                      >
-                        {link.label}
-                        <span aria-hidden="true">↗</span>
-                      </a>
+                <div className="wm-experience__detail">
+                  <p>{item.summary}</p>
+                  <ul>
+                    {item.achievements.map((achievement) => (
+                      <li key={achievement}>{achievement}</li>
+                    ))}
+                  </ul>
+                  <div className="tag-list">
+                    {item.technologies.map((technology) => (
+                      <Badge key={technology}>{technology}</Badge>
                     ))}
                   </div>
-                ) : null}
-              </div>
+                  {item.links.length ? (
+                    <div className="wm-experience__links">
+                      {item.links.map((link) => (
+                        <a
+                          href={link.href}
+                          key={link.href}
+                          rel="noreferrer"
+                          target="_blank"
+                        >
+                          {link.label}
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              </TechnicalFrame>
             </Reveal>
           ))}
         </div>

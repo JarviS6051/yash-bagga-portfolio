@@ -3,6 +3,7 @@ import type {
   Achievement,
   CaseStudy,
   Experience,
+  HomepageCopy,
   Profile,
   Project,
   SkillGroup,
@@ -55,6 +56,17 @@ const experienceSchema = z.object({
   current: z.boolean().optional(),
 });
 
+const sectionCopySchema = z.object({
+  eyebrow: z.string().min(1),
+  title: z.string().min(1),
+  description: z.string().min(20),
+});
+
+const headingCopySchema = z.object({
+  eyebrow: z.string().min(1),
+  title: z.string().min(1),
+});
+
 const caseStudySchema = z.object({
   projectSlug: z.string().min(1),
   kicker: z.string().min(1),
@@ -64,6 +76,47 @@ const caseStudySchema = z.object({
   architecture: z
     .array(z.object({ label: z.string().min(1), detail: z.string().min(1) }))
     .min(3),
+  demo: z.discriminatedUnion("kind", [
+    z.object({
+      kind: z.literal("job-lifecycle"),
+      sectionLabel: z.string().min(1),
+      sectionHeading: z.string().min(1),
+      title: z.string().min(1),
+      description: z.string().min(30),
+      actionLabel: z.string().min(1),
+      resetLabel: z.string().min(1),
+      stages: z
+        .array(
+          z.object({
+            id: z.string().regex(/^[a-z0-9-]+$/),
+            label: z.string().min(1),
+            detail: z.string().min(20),
+            signal: z.string().min(1),
+          }),
+        )
+        .min(3),
+    }),
+    z.object({
+      kind: z.literal("role-contracts"),
+      sectionLabel: z.string().min(1),
+      sectionHeading: z.string().min(1),
+      title: z.string().min(1),
+      description: z.string().min(30),
+      roles: z
+        .array(
+          z.object({
+            id: z.string().regex(/^[a-z0-9-]+$/),
+            label: z.string().min(1),
+            input: z.string().min(10),
+            model: z.string().min(10),
+            explanation: z.string().min(10),
+            persistence: z.string().min(10),
+          }),
+        )
+        .min(3),
+      limitation: z.string().min(30),
+    }),
+  ]),
   sections: z
     .array(
       z.object({
@@ -78,6 +131,7 @@ const caseStudySchema = z.object({
 });
 
 export interface PortfolioData {
+  homepageCopy: HomepageCopy;
   profile: Profile;
   projects: Project[];
   experience: Experience[];
@@ -89,12 +143,25 @@ export interface PortfolioData {
 export function validatePortfolioData(data: PortfolioData): PortfolioData {
   const result = z
     .object({
+      homepageCopy: z.object({
+        hero: z.object({
+          eyebrow: z.string().min(1),
+          support: z.string().min(20),
+          accessibleHeadline: z.string().min(20),
+        }),
+        telemetry: sectionCopySchema,
+        work: sectionCopySchema,
+        experience: sectionCopySchema,
+        capabilities: sectionCopySchema,
+        about: headingCopySchema,
+        contact: sectionCopySchema,
+      }),
       profile: z.object({
         name: z.string().min(1),
         initials: z.string().min(1),
         role: z.string().min(1),
         headline: z.string().min(20),
-        supportingLine: z.string().min(20),
+        heroTerms: z.array(z.string().min(2)).min(3),
         biography: z.array(z.string().min(30)).min(1),
         location: z.string().min(1),
         availability: z.string().min(1),
@@ -151,6 +218,14 @@ export function validatePortfolioData(data: PortfolioData): PortfolioData {
       throw new Error(
         `Case study references unknown project: ${study.projectSlug}`,
       );
+    }
+
+    const demoIds =
+      study.demo.kind === "job-lifecycle"
+        ? study.demo.stages.map((stage) => stage.id)
+        : study.demo.roles.map((role) => role.id);
+    if (new Set(demoIds).size !== demoIds.length) {
+      throw new Error(`Demo IDs must be unique: ${study.projectSlug}`);
     }
   }
 

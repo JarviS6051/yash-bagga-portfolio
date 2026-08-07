@@ -7,7 +7,7 @@ export const projects: Project[] = [
     eyebrow: "Medical record intelligence",
     period: "2026",
     description:
-      "A production-configured medical platform built around secure records, durable background processing, and explainable AI analysis.",
+      "A medical-record platform with owner-scoped data, private storage, durable AI jobs, and explicit recovery paths.",
     highlights: [
       "Owner-scoped profiles and medical records with signed GCS transfers",
       "Lease-based workers with retries, claim-token fencing, and SKIP LOCKED",
@@ -40,7 +40,7 @@ export const projects: Project[] = [
     eyebrow: "Compensation intelligence",
     period: "2025",
     description:
-      "An ML-powered compensation intelligence product for salaried professionals, freelancers, and students in India.",
+      "A compensation-intelligence product that keeps three user journeys aligned across React Native, Supabase, FastAPI, and XGBoost.",
     highlights: [
       "Role-specific onboarding, profiles, valuations, credits, and contribution points",
       "Three evaluated XGBoost models with confidence ranges and SHAP explanations",

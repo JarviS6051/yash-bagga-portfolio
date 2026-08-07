@@ -1,5 +1,6 @@
 import { achievements } from "@/data/achievements";
 import { caseStudies } from "@/data/case-studies";
+import { homepageCopy } from "@/data/content";
 import { experience } from "@/data/experience";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
@@ -7,6 +8,7 @@ import { validatePortfolioData } from "@/data/schema";
 import { skillGroups } from "@/data/skills";
 
 export const portfolioData = validatePortfolioData({
+  homepageCopy,
   profile,
   projects,
   experience,
@@ -25,12 +27,6 @@ const studiesBySlug = new Map(
 export function getFeaturedProjects() {
   return portfolioData.projects
     .filter((project) => project.featured)
-    .toSorted((left, right) => left.order - right.order);
-}
-
-export function getSupportingProjects() {
-  return portfolioData.projects
-    .filter((project) => !project.featured)
     .toSorted((left, right) => left.order - right.order);
 }
 

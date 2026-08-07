@@ -6,15 +6,15 @@ A recruiter-focused portfolio built with React, TypeScript, Tailwind CSS, Motion
 
 You should rarely need to edit a component. Update the matching file in `data/` instead:
 
-| Change                                           | File                   |
-| ------------------------------------------------ | ---------------------- |
-| Headline, biography, contact, education, metrics | `data/profile.ts`      |
-| Add, remove, reorder, or feature a project       | `data/projects.ts`     |
-| Add or update a role                             | `data/experience.ts`   |
-| Change technology groups                         | `data/skills.ts`       |
-| Add an achievement                               | `data/achievements.ts` |
-| Update Repex or ExKuu long-form content          | `data/case-studies.ts` |
-| Navigation, SEO defaults, résumé path            | `config/site.ts`       |
+| Change                                                  | File                   |
+| ------------------------------------------------------- | ---------------------- |
+| Headline, rotating terms, biography, education, metrics | `data/profile.ts`      |
+| Add, remove, reorder, or feature a project              | `data/projects.ts`     |
+| Add or update a role                                    | `data/experience.ts`   |
+| Change technology groups                                | `data/skills.ts`       |
+| Add an achievement                                      | `data/achievements.ts` |
+| Update case studies or their interactive demos          | `data/case-studies.ts` |
+| Navigation, SEO defaults, résumé path                   | `config/site.ts`       |
 
 Projects use `featured` and `order` fields, so homepage visibility and order do not require component changes. A case study becomes available at `/work/<projectSlug>` when its data record references an existing project.
 

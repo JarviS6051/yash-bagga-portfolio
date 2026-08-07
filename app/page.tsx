@@ -34,11 +34,15 @@ export default function Home() {
       "React Native",
     ],
   };
+  const serializedStructuredData = JSON.stringify(structuredData).replaceAll(
+    "<",
+    "\\u003c",
+  );
 
   return (
     <main id="main-content">
       <script
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: serializedStructuredData }}
         type="application/ld+json"
       />
       <Hero />

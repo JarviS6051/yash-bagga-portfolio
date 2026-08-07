@@ -1,71 +1,89 @@
 import { MagneticLink } from "@/components/motion/magnetic-link";
 import { Reveal } from "@/components/motion/reveal";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { TechnicalFrame } from "@/components/ui/technical-frame";
 import { achievements } from "@/data/achievements";
+import { homepageCopy } from "@/data/content";
 import { profile } from "@/data/profile";
 
 export function AboutContact() {
   return (
     <>
-      <section className="section shell about" id="about">
-        <Reveal>
-          <SectionHeading
-            eyebrow="04 / About"
-            title="Backend-first. Product-aware."
-          />
+      <section className="wm-section wm-about shell" id="about">
+        <Reveal className="wm-section__intro">
+          <p className="eyebrow">{homepageCopy.about.eyebrow}</p>
+          <h2>{homepageCopy.about.title}</h2>
         </Reveal>
-        <div className="about__grid">
-          <Reveal className="about__story">
-            {profile.biography.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
+        <div className="wm-about__grid">
+          <Reveal>
+            <TechnicalFrame
+              className="wm-about__story"
+              index="BIO.01"
+              label="[ ABOUT ]"
+            >
+              {profile.biography.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </TechnicalFrame>
           </Reveal>
-          <Reveal className="education-card" delay={0.08}>
-            <span aria-hidden="true" className="education-card__mark">
-              EDU
-            </span>
-            <p className="eyebrow">Education</p>
-            <h3>{profile.education.institution}</h3>
-            <p>{profile.education.degree}</p>
-            <span>{profile.education.period}</span>
+          <Reveal delay={0.1}>
+            <TechnicalFrame
+              accent="coral"
+              className="wm-education"
+              index="EDU.01"
+              label="[ EDUCATION ]"
+            >
+              <strong>{profile.education.period}</strong>
+              <h3>{profile.education.institution}</h3>
+              <p>{profile.education.degree}</p>
+            </TechnicalFrame>
           </Reveal>
         </div>
-        <div className="achievement-grid">
-          {achievements.map((achievement, index) => (
-            <Reveal delay={index * 0.06} key={achievement.title}>
-              <a
-                className="achievement-card"
-                href={achievement.evidence}
-                rel="noreferrer"
-                target="_blank"
+        <div className="wm-achievements">
+          {achievements.map((achievement, index) => {
+            const card = (
+              <TechnicalFrame
+                accent={index % 2 ? "coral" : "mint"}
+                index={`0${index + 1}`}
+                label="[ EVIDENCE ]"
               >
                 <strong>{achievement.metric}</strong>
                 <h3>{achievement.title}</h3>
                 <p>{achievement.detail}</p>
-                <span aria-hidden="true" className="achievement-card__arrow">
-                  ↗
-                </span>
-              </a>
-            </Reveal>
-          ))}
+                {achievement.evidence ? (
+                  <span aria-hidden="true">↗</span>
+                ) : null}
+              </TechnicalFrame>
+            );
+
+            return (
+              <Reveal delay={index * 0.1} key={achievement.title}>
+                {achievement.evidence ? (
+                  <a
+                    href={achievement.evidence}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    {card}
+                  </a>
+                ) : (
+                  card
+                )}
+              </Reveal>
+            );
+          })}
         </div>
       </section>
 
-      <section className="contact" id="contact">
-        <div aria-hidden="true" className="contact__glow" />
-        <div className="shell contact__inner">
+      <section className="wm-contact" id="contact">
+        <div aria-hidden="true" className="wm-grid" />
+        <span aria-hidden="true" className="crosshair crosshair--tl" />
+        <span aria-hidden="true" className="crosshair crosshair--tr" />
+        <div className="shell wm-contact__inner">
           <Reveal>
-            <p className="eyebrow">
-              05 / Let&apos;s build something dependable
-            </p>
-            <h2>
-              Looking for a backend engineer who can own the whole system?
-            </h2>
-            <p>
-              I’m open to backend roles in India and remotely, with selective
-              product engineering work.
-            </p>
-            <div className="contact__actions">
+            <p className="eyebrow">{homepageCopy.contact.eyebrow}</p>
+            <h2>{homepageCopy.contact.title}</h2>
+            <p>{homepageCopy.contact.description}</p>
+            <div className="wm-contact__actions">
               <MagneticLink href={`mailto:${profile.email}`}>
                 Email me
               </MagneticLink>

@@ -32,6 +32,53 @@ export const caseStudies: CaseStudy[] = [
         detail: "Private objects, notifications, encrypted backups",
       },
     ],
+    demo: {
+      kind: "job-lifecycle",
+      sectionLabel: "// FAILURE PATH",
+      sectionHeading: "Step through a failed job.",
+      title: "Follow a durable job",
+      description:
+        "Advance a medical-analysis job through the recovery path. Each transition is persisted, bounded, and safe to resume.",
+      actionLabel: "Advance lifecycle",
+      resetLabel: "Reset simulation",
+      stages: [
+        {
+          id: "queued",
+          label: "Queued",
+          detail:
+            "The API commits the job before any slow external work begins.",
+          signal: "Durable row created",
+        },
+        {
+          id: "leased",
+          label: "Leased",
+          detail:
+            "A worker claims the row with SKIP LOCKED and receives a claim token.",
+          signal: "Exclusive claim",
+        },
+        {
+          id: "processing",
+          label: "Processing",
+          detail:
+            "The worker calls Gemini while the database remains the source of truth.",
+          signal: "External boundary",
+        },
+        {
+          id: "retry",
+          label: "Retry",
+          detail:
+            "A timeout records failure and schedules a bounded retry without losing work.",
+          signal: "Backoff applied",
+        },
+        {
+          id: "recovered",
+          label: "Recovered",
+          detail:
+            "A fresh claim completes the job; stale workers can no longer commit.",
+          signal: "Fenced completion",
+        },
+      ],
+    },
     sections: [
       {
         title: "Make asynchronous work durable",
@@ -106,6 +153,42 @@ export const caseStudies: CaseStudy[] = [
       },
       { label: "SHAP", detail: "Human-readable factors behind each estimate" },
     ],
+    demo: {
+      kind: "role-contracts",
+      sectionLabel: "// ROLE CONTRACTS",
+      sectionHeading: "Compare the three role contracts.",
+      title: "Inspect three prediction contracts",
+      description:
+        "Switch roles to see how the product keeps input, model, explanation, and persistence contracts aligned.",
+      roles: [
+        {
+          id: "salaried",
+          label: "Salaried",
+          input: "Role, experience, location, company tier",
+          model: "Salaried XGBoost artifact",
+          explanation: "Compensation factors, confidence, percentile",
+          persistence: "Profile and valuation history under owner RLS",
+        },
+        {
+          id: "freelance",
+          label: "Freelance",
+          input: "Specialization, rate, demand, portfolio signals",
+          model: "Freelance XGBoost artifact",
+          explanation: "Market factors, confidence, percentile",
+          persistence: "Freelance profile, credits, valuation history",
+        },
+        {
+          id: "student",
+          label: "Student",
+          input: "Education, skills, projects, target role",
+          model: "Student XGBoost artifact",
+          explanation: "Readiness factors, confidence, percentile",
+          persistence: "Student profile, contributions, valuations",
+        },
+      ],
+      limitation:
+        "Demonstration only: the current model artifacts use synthetic training data and do not retrain from live users.",
+    },
     sections: [
       {
         title: "Model the user, not just the number",

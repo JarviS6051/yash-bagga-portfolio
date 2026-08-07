@@ -1,6 +1,8 @@
+import { ArchitectureExplorer } from "@/components/case-study/architecture-explorer";
+import { CaseDemo } from "@/components/case-study/case-demo";
 import { Reveal } from "@/components/motion/reveal";
-import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { Badge } from "@/components/ui/badge";
+import { TechnicalFrame } from "@/components/ui/technical-frame";
 import type { CaseStudy, Project } from "@/types/portfolio";
 
 export function CaseStudyPage({
@@ -15,97 +17,105 @@ export function CaseStudyPage({
   );
 
   return (
-    <main className="case-study">
-      <ScrollProgress />
-      <header className="case-hero shell">
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a className="back-link" href="/#work">
-          <span aria-hidden="true">←</span>Back to selected work
-        </a>
-        <div className="case-hero__grid">
-          <div>
+    <main className="case-study wm-case">
+      <header className="wm-case__hero">
+        <div aria-hidden="true" className="wm-grid" />
+        <span aria-hidden="true" className="crosshair crosshair--tl" />
+        <span aria-hidden="true" className="crosshair crosshair--tr" />
+        <div className="shell">
+          {/* vinext serves this internal route without the Next client-link proxy. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a className="back-link" href="/#work">
+            <span aria-hidden="true">←</span>Back to selected systems
+          </a>
+          <Reveal className="wm-case__title">
             <p className="eyebrow">{study.kicker}</p>
             <h1>{project.title}</h1>
-            <p className="case-hero__summary">{study.summary}</p>
-            <div className="tag-list">
-              {project.stack.map((item) => (
-                <Badge key={item}>{item}</Badge>
-              ))}
-            </div>
-          </div>
-          <aside className="case-hero__aside">
-            <div>
-              <span>Period</span>
+            <p>{study.summary}</p>
+          </Reveal>
+          <div className="wm-case__meta">
+            <TechnicalFrame label="[ PERIOD ]">
               <strong>{project.period}</strong>
-            </div>
-            <div>
-              <span>Focus</span>
+            </TechnicalFrame>
+            <TechnicalFrame label="[ FOCUS ]">
               <strong>{project.eyebrow}</strong>
-            </div>
-            {externalLinks.length > 0 ? (
-              <div className="inline-links">
-                {externalLinks.map((link) => (
-                  <a
-                    href={link.href}
-                    key={link.href}
-                    rel="noreferrer"
-                    target="_blank"
-                  >
-                    {link.label}
-                    <span aria-hidden="true">↗</span>
-                  </a>
+            </TechnicalFrame>
+            <TechnicalFrame label="[ STACK ]">
+              <div className="tag-list">
+                {project.stack.map((item) => (
+                  <Badge key={item}>{item}</Badge>
                 ))}
               </div>
-            ) : null}
-          </aside>
+            </TechnicalFrame>
+          </div>
+          {externalLinks.length ? (
+            <div className="wm-case__links">
+              {externalLinks.map((link) => (
+                <a
+                  href={link.href}
+                  key={link.href}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  {link.label}
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          ) : null}
         </div>
       </header>
 
-      <section className="case-context shell">
+      <section className="wm-section shell wm-case__context">
         <Reveal>
-          <article>
-            <p className="eyebrow">The challenge</p>
+          <TechnicalFrame index="01" label="[ CHALLENGE ]">
             <p>{study.challenge}</p>
-          </article>
+          </TechnicalFrame>
         </Reveal>
-        <Reveal delay={0.08}>
-          <article>
-            <p className="eyebrow">My ownership</p>
+        <Reveal delay={0.1}>
+          <TechnicalFrame accent="coral" index="02" label="[ OWNERSHIP ]">
             <p>{study.ownership}</p>
-          </article>
+          </TechnicalFrame>
         </Reveal>
       </section>
 
       <section
-        className="architecture shell"
+        className="wm-section shell wm-case__architecture"
         aria-labelledby="architecture-title"
       >
-        <Reveal>
-          <p className="eyebrow">System map</p>
-          <h2 id="architecture-title">Architecture at a glance</h2>
+        <Reveal className="wm-section__intro">
+          <p className="eyebrow">{"// SYSTEM MAP"}</p>
+          <h2 id="architecture-title">Trace the system.</h2>
+          <p>
+            Select each component to follow its responsibility through the
+            system.
+          </p>
         </Reveal>
-        <div className="architecture__flow">
-          {study.architecture.map((step, index) => (
-            <Reveal
-              className="architecture__step"
-              delay={index * 0.05}
-              key={step.label}
-            >
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <h3>{step.label}</h3>
-              <p>{step.detail}</p>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal>
+          <TechnicalFrame label="[ INTERACTIVE ARCHITECTURE ]" index="MAP.01">
+            <ArchitectureExplorer steps={study.architecture} />
+          </TechnicalFrame>
+        </Reveal>
       </section>
 
-      <section className="case-sections shell">
+      <section className="wm-section shell wm-case__demo">
+        <Reveal className="wm-section__intro">
+          <p className="eyebrow">{study.demo.sectionLabel}</p>
+          <h2>{study.demo.sectionHeading}</h2>
+        </Reveal>
+        <Reveal>
+          <CaseDemo demo={study.demo} />
+        </Reveal>
+      </section>
+
+      <section className="wm-section shell wm-case__decisions">
         {study.sections.map((section, index) => (
-          <Reveal className="case-section" key={section.title}>
-            <div className="case-section__number">
-              {String(index + 1).padStart(2, "0")}
-            </div>
-            <div>
+          <Reveal delay={index * 0.08} key={section.title}>
+            <TechnicalFrame
+              accent={index % 2 ? "coral" : "mint"}
+              index={String(index + 1).padStart(2, "0")}
+              label="[ ENGINEERING DECISION ]"
+            >
               <h2>{section.title}</h2>
               {section.body.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
@@ -117,15 +127,15 @@ export function CaseStudyPage({
                   ))}
                 </div>
               ) : null}
-            </div>
+            </TechnicalFrame>
           </Reveal>
         ))}
       </section>
 
-      <section className="outcomes shell">
+      <section className="wm-section shell wm-case__outcomes">
         <Reveal>
-          <p className="eyebrow">What this demonstrates</p>
-          <h2>Engineering outcomes</h2>
+          <p className="eyebrow">{"// ENGINEERING OUTCOMES"}</p>
+          <h2>What this demonstrates.</h2>
           <ul>
             {study.outcomes.map((outcome) => (
               <li key={outcome}>
@@ -145,7 +155,7 @@ export function CaseStudyPage({
 
       <section className="case-next">
         <div className="shell">
-          <p className="eyebrow">Continue exploring</p>
+          <p className="eyebrow">{"// CONTINUE EXPLORING"}</p>
           <a href={project.slug === "repex" ? "/work/exkuu" : "/work/repex"}>
             Next case study: {project.slug === "repex" ? "ExKuu" : "Repex"}
             <span aria-hidden="true">↗</span>

@@ -7,7 +7,7 @@ export const experience: Experience[] = [
     period: "Feb 2026 — Present",
     location: "Delhi / Hybrid",
     summary:
-      "Owning production marketplace journeys across identity, discovery, bookings, payments, and real-time communication.",
+      "Own production marketplace flows across identity, discovery, bookings, payments, and real-time communication.",
     achievements: [
       "Implemented role-based onboarding, KYC, location-gated meeting pins, and multi-step event scheduling.",
       "Integrated companion discovery, applications, booking lifecycle actions, and Cashfree checkout.",
@@ -41,7 +41,7 @@ export const experience: Experience[] = [
     period: "Aug 2025 — Jan 2026",
     location: "Delhi",
     summary:
-      "Delivered a connected pet-care application spanning identity, commerce, education, fitness, and BLE hardware.",
+      "Shipped a connected pet-care product spanning identity, commerce, education, fitness, and BLE hardware.",
     achievements: [
       "Built Firebase authentication, marketplace, training modules, and a fitness dashboard.",
       "Integrated BLE-IoT device connectivity into the React Native application.",
@@ -63,11 +63,11 @@ export const experience: Experience[] = [
   },
   {
     employer: "Symfor",
-    role: "Software Developer Intern",
+    role: "Software Engineer Intern",
     period: "Jun 2025 — Aug 2025",
     location: "India",
     summary:
-      "Shipped operational interfaces and client-specific product work across connected cooking, hiring, and internal workflow products.",
+      "Delivered operational interfaces for connected cooking, hiring, and internal workflow products.",
     achievements: [
       "Architected Qzene’s admin console for recipe management, analytics, moderation, and live device monitoring.",
       "Revamped RedString’s job portal and enforced token-based access to premium features.",

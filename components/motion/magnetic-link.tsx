@@ -53,6 +53,7 @@ export function MagneticLink({
       rel={external ? "noreferrer" : undefined}
       style={{ x: springX, y: springY }}
       target={external ? "_blank" : undefined}
+      whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
     >
       {children}
       <span aria-hidden="true">↗</span>

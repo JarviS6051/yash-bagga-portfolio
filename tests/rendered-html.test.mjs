@@ -24,11 +24,14 @@ test("server-renders the recruiter-focused homepage", async () => {
 
   const html = await response.text();
   assert.match(html, /<title>Yash Bagga — Backend Engineer<\/title>/i);
-  assert.match(
-    html,
-    /I build backend systems that stay correct in the real world\./,
-  );
-  assert.match(html, /Systems with real constraints\./);
+  assert.match(html, /Backend systems/);
+  assert.match(html, /built for/);
+  assert.match(html, /Two systems\. Real engineering tradeoffs\./);
+  assert.match(html, /Production ownership, end to end\./);
+  assert.match(html, /Software Engineer Intern/);
+  assert.doesNotMatch(html, /Software Developer Intern/);
+  assert.match(html, /Follow a durable job/);
+  assert.match(html, /Inspect three prediction contracts/);
   assert.match(html, /Kumpanio Private Limited/);
   assert.match(html, /Repex/);
   assert.match(html, /ExKuu/);
@@ -40,16 +43,21 @@ test("server-renders the recruiter-focused homepage", async () => {
   );
 });
 
-for (const [slug, expected] of [
-  ["repex", "Reliability under real-world failure"],
-  ["exkuu", "One product, three prediction contracts"],
+for (const [slug, expected, demo] of [
+  ["repex", "Reliability under real-world failure", "Follow a durable job"],
+  [
+    "exkuu",
+    "One product, three prediction contracts",
+    "Inspect three prediction contracts",
+  ],
 ]) {
   test(`server-renders the ${slug} case study`, async () => {
     const response = await render(`/work/${slug}`);
     assert.equal(response.status, 200);
     const html = await response.text();
     assert.match(html, new RegExp(expected));
-    assert.match(html, /Architecture at a glance/);
-    assert.match(html, /Engineering outcomes/);
+    assert.match(html, /Trace the system/);
+    assert.match(html, new RegExp(demo));
+    assert.match(html, /What this demonstrates/);
   });
 }

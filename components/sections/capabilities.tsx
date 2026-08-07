@@ -1,28 +1,28 @@
 import { Reveal } from "@/components/motion/reveal";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { TechnicalFrame } from "@/components/ui/technical-frame";
+import { homepageCopy } from "@/data/content";
 import { skillGroups } from "@/data/skills";
 
 export function Capabilities() {
   return (
-    <section className="section shell" id="stack">
-      <Reveal>
-        <SectionHeading
-          eyebrow="03 / Engineering stack"
-          title="Depth where failure becomes expensive."
-          description="No percentage bars. Just the technologies and system concerns I use to ship reliable software."
-        />
+    <section className="wm-section wm-capabilities shell" id="stack">
+      <Reveal className="wm-section__intro wm-section__intro--center">
+        <p className="eyebrow">{homepageCopy.capabilities.eyebrow}</p>
+        <h2>{homepageCopy.capabilities.title}</h2>
+        <p>{homepageCopy.capabilities.description}</p>
       </Reveal>
-      <div className="capability-grid">
-        {skillGroups.map((group, index) => {
-          return (
-            <Reveal
-              className="capability-card"
-              delay={index * 0.06}
-              key={group.title}
+      <div className="wm-capabilities__grid">
+        {skillGroups.map((group, index) => (
+          <Reveal
+            className={`wm-capability wm-capability--${index + 1}`}
+            delay={index * 0.1}
+            key={group.title}
+          >
+            <TechnicalFrame
+              accent={index % 2 === 0 ? "mint" : "coral"}
+              index={`0${index + 1}`}
+              label="[ SYSTEM DOMAIN ]"
             >
-              <span aria-hidden="true" className="capability-card__index">
-                {String(index + 1).padStart(2, "0")}
-              </span>
               <h3>{group.title}</h3>
               <p>{group.description}</p>
               <ul>
@@ -30,9 +30,9 @@ export function Capabilities() {
                   <li key={skill}>{skill}</li>
                 ))}
               </ul>
-            </Reveal>
-          );
-        })}
+            </TechnicalFrame>
+          </Reveal>
+        ))}
       </div>
     </section>
   );

@@ -12,7 +12,7 @@ export interface Profile {
   initials: string;
   role: string;
   headline: string;
-  supportingLine: string;
+  heroTerms: string[];
   biography: string[];
   location: string;
   availability: string;
@@ -27,6 +27,31 @@ export interface Profile {
     linkedin: string;
     leetcode: string;
   };
+}
+
+export interface SectionCopy {
+  eyebrow: string;
+  title: string;
+  description: string;
+}
+
+export interface HeadingCopy {
+  eyebrow: string;
+  title: string;
+}
+
+export interface HomepageCopy {
+  hero: {
+    eyebrow: string;
+    support: string;
+    accessibleHeadline: string;
+  };
+  telemetry: SectionCopy;
+  work: SectionCopy;
+  experience: SectionCopy;
+  capabilities: SectionCopy;
+  about: HeadingCopy;
+  contact: SectionCopy;
 }
 
 export interface Metric {
@@ -79,6 +104,45 @@ export interface ArchitectureStep {
   detail: string;
 }
 
+export interface DemoStage {
+  id: string;
+  label: string;
+  detail: string;
+  signal: string;
+}
+
+export interface JobLifecycleDemo {
+  kind: "job-lifecycle";
+  sectionLabel: string;
+  sectionHeading: string;
+  title: string;
+  description: string;
+  actionLabel: string;
+  resetLabel: string;
+  stages: DemoStage[];
+}
+
+export interface RoleContract {
+  id: string;
+  label: string;
+  input: string;
+  model: string;
+  explanation: string;
+  persistence: string;
+}
+
+export interface RoleContractsDemo {
+  kind: "role-contracts";
+  sectionLabel: string;
+  sectionHeading: string;
+  title: string;
+  description: string;
+  roles: RoleContract[];
+  limitation: string;
+}
+
+export type CaseStudyDemo = JobLifecycleDemo | RoleContractsDemo;
+
 export interface CaseStudySection {
   title: string;
   body: string[];
@@ -92,6 +156,7 @@ export interface CaseStudy {
   challenge: string;
   ownership: string;
   architecture: ArchitectureStep[];
+  demo: CaseStudyDemo;
   sections: CaseStudySection[];
   outcomes: string[];
   caveat?: string;
