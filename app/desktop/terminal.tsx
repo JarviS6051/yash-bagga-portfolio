@@ -283,7 +283,19 @@ export function Terminal({ theme, choose, open, close, resumeUrl }: Props) {
           />
         </label>
         <button aria-label="Run command" type="submit">
-          ↵
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M20 5v9H4m5-5-5 5 5 5" />
+          </svg>
         </button>
       </form>
     </div>

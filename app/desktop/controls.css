@@ -1,0 +1,1357 @@
+/* Shared spacing, keyboard states and native control resets */
+.yash-os {
+  --face: "Manrope Variable", system-ui, sans-serif;
+  --interactive: #53429b;
+  --tint: color-mix(in srgb, var(--os-title) 38%, var(--os-paper));
+  --action-font: 750 15px/1.2 var(--face);
+  --action-padding: 18px;
+  --action-size: 46px;
+  --action-gap: 9px;
+  --control-ink: var(--os-ink);
+}
+.yash-os.mac {
+  --face: var(--system);
+  --interactive: #005bc8;
+  --action-font: 550 15px/1.2 var(--face);
+  --action-size: 42px;
+  --tint: #e9f2fe;
+}
+.yash-os[data-theme="Midnight"] {
+  --interactive: #d0c4ff;
+  --control-ink: #f8f6ff;
+  --tint: #3d3a5a;
+}
+.yash-os.mac[data-theme="Midnight"] {
+  --interactive: #86c2ff;
+  --tint: #374252;
+}
+.yash-os button,
+.yash-os a,
+.yash-os summary {
+  touch-action: manipulation;
+  transition:
+    background-color 0.14s,
+    color 0.14s,
+    box-shadow 0.14s,
+    filter 0.14s,
+    translate 0.12s;
+}
+.yash-os button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+.yash-os :is(button, a, summary):focus-visible {
+  outline: 3px solid var(--interactive);
+  outline-offset: 2px;
+  z-index: 2;
+}
+.yash-os .os-window .os-content {
+  scroll-padding-block: 16px;
+  scrollbar-width: thin;
+}
+.yash-os .os-window .os-content .os-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-start;
+}
+.mac .os-window .os-content.os-intro .os-actions {
+  justify-content: center;
+  margin-top: 25px;
+}
+.yash-os .os-window .os-content .os-actions :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  font: var(--action-font);
+  letter-spacing: -0.18px;
+  gap: var(--action-gap);
+  padding: 0 var(--action-padding);
+  height: var(--action-size);
+  min-width: 0;
+  box-sizing: border-box;
+  color: var(--control-ink);
+  border: 2px solid var(--os-edge);
+  background: var(--os-btn);
+  border-radius: 9px;
+  box-shadow:
+    2px 3px 0 var(--os-edge),
+    inset 0 2px #ffffff45;
+}
+.yash-os .os-window .os-actions .cta-text {
+  font: inherit;
+  letter-spacing: inherit;
+}
+.yash-os .os-window .os-content .os-actions :is(button, a):first-child {
+  background: var(--os-action);
+}
+.yash-os .os-actions svg {
+  flex: 0 0 auto;
+  stroke-width: 2;
+  pointer-events: none;
+}
+.yash-os.mac .os-window .os-content .os-actions :is(button, a) {
+  border-radius: 10px;
+  border: 1px solid #191d281f;
+  background: linear-gradient(#fff, #f8f9fc);
+  color: #212530;
+  box-shadow:
+    0 1px 2px #161f3221,
+    0 3px 6px #11162908,
+    inset 0 1px 0 #ffffff30;
+}
+.yash-os.mac[data-theme="Midnight"]
+  .os-window
+  .os-content
+  .os-actions
+  :is(button, a) {
+  color: var(--os-ink);
+  background: #46464d;
+  border-color: #ffffff18;
+}
+.yash-os.mac .os-window .os-content .os-actions :is(button, a):first-child {
+  color: white;
+  background: linear-gradient(#0878ed, #0062d7);
+  border-color: #004fac80;
+  box-shadow:
+    0 1px 2px #18396420,
+    0 2px 5px #1469dc2e,
+    inset 0 1px #ffffff3d;
+}
+.yash-os.mac
+  .os-window
+  .os-content
+  .os-actions
+  :is(button, a):first-child:focus-visible {
+  outline-color: var(--interactive);
+}
+.yash-os .os-window .os-content .os-actions button[data-copied="true"] {
+  color: #18663a;
+  background: #dbfce7;
+}
+.yash-os .os-window .os-content .os-actions :is(a, button):active {
+  translate: 1px 2px;
+  box-shadow: 0 1px var(--os-edge);
+  filter: brightness(0.96);
+}
+.mac.yash-os .os-window .os-content .os-actions :is(a, button):active {
+  translate: none;
+  box-shadow: inset 0 2px 5px #0002;
+  filter: brightness(0.9);
+}
+/* Window chrome and nav */
+.os-bar .window-buttons {
+  align-self: center;
+}
+.retro .os-window .os-bar {
+  padding: 8px 12px 8px 16px;
+  gap: 10px;
+}
+.retro .window-buttons {
+  gap: 7px;
+}
+.retro .os-window .os-bar .window-buttons button {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 2px solid #222139;
+  box-shadow: 0 1px 0 #222139;
+  background: #fffdf3;
+  color: #222139;
+  transition:
+    background-color 0.12s,
+    box-shadow 0.12s;
+}
+.retro .os-window .os-bar .window-buttons button[data-action="close"] {
+  background: #ff9b88;
+}
+.retro .os-window .os-bar .window-buttons button svg {
+  width: 18px;
+  height: 18px;
+}
+.retro .os-window .os-bar .window-buttons button:active {
+  translate: 0 1px;
+  box-shadow: none;
+}
+.mac .os-window .os-bar .window-buttons button {
+  position: relative;
+  display: grid;
+  grid-template-columns: 100%;
+  grid-template-rows: 100%;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  line-height: 1;
+  width: 24px;
+  height: 36px;
+  box-shadow: none;
+  background: transparent;
+  translate: none;
+}
+.mac .os-window .os-bar .window-buttons button:active {
+  translate: none;
+  box-shadow: none;
+}
+.mac .os-window .os-bar {
+  cursor: grab;
+}
+.mac .os-window .os-bar strong {
+  top: 50%;
+  transform: translateY(-50%);
+  line-height: 1.3;
+}
+.mac .os-window .os-bar:active {
+  cursor: grabbing;
+}
+.yash-os .os-menu button,
+.yash-os .menu-mac button {
+  outline-offset: -3px;
+}
+.retro .os-menu > button:not(.os-brand, .swap) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  min-height: 38px;
+  font: 720 14px/1.2 var(--face);
+  text-decoration: none;
+  border-radius: 7px;
+}
+.retro .os-menu > button[aria-current] {
+  background: var(--os-chip);
+}
+.retro .os-menu .os-brand {
+  text-decoration: none;
+}
+.mac .menu-mac {
+  background: #211633a8;
+}
+.mac .menu-mac :is(button, a):focus-visible {
+  outline-color: #fff;
+}
+.mac .menu-mac :is(.finder, .mac-nav) {
+  padding: 0 7px;
+  min-height: 32px;
+  height: 32px;
+  border-radius: 6px;
+}
+.mac .menu-mac .mac-status {
+  gap: 12px;
+}
+.mac .menu-mac {
+  gap: clamp(5px, 1vw, 16px);
+}
+.mac .menu-mac .mac-status time {
+  font-size: 13px;
+}
+.mac .finder-sidebar {
+  padding-inline: 10px;
+}
+.mac .finder-sidebar :is(button, a) {
+  line-height: 20px;
+  min-height: 34px;
+  flex: none;
+  gap: 9px;
+  text-align: left;
+}
+.mac .finder-sidebar [aria-current="page"] {
+  background: #2420301c;
+}
+.mac[data-theme="Midnight"] .finder-sidebar [aria-current="page"] {
+  background: #ffffff24;
+}
+.mac .finder-sidebar b {
+  color: #35333f;
+}
+.mac[data-theme="Midnight"] .finder-sidebar b {
+  color: var(--os-meta);
+}
+.mac .finder-sidebar svg {
+  stroke-width: 1.9;
+}
+.yash-os button.swap {
+  height: 38px;
+  min-height: 0;
+  line-height: 1;
+  padding: 0 1px;
+  gap: 8px;
+  border-radius: 7px;
+  transition: none;
+}
+.yash-os button.swap span {
+  font: 620 12px/1.2 var(--face);
+  opacity: 1;
+  letter-spacing: -0.22px;
+}
+.yash-os button.swap[aria-checked="true"] span:last-child,
+.yash-os button.swap[aria-checked="false"] span:first-child {
+  font-weight: 800;
+}
+.yash-os button.swap i {
+  width: 38px;
+  height: 22px;
+  border-radius: 22px;
+}
+.yash-os button.swap i:before {
+  height: 18px;
+  width: 18px;
+  top: 2px;
+  left: 2px;
+}
+.yash-os button.swap[aria-checked="true"] i {
+  background: #1979ef;
+}
+.retro .os-start[aria-expanded="true"] {
+  background: var(--os-action);
+}
+.retro .os-taskbar :is(button.os-start, button.os-task) {
+  height: 38px;
+  align-items: center;
+  border-radius: 7px;
+  box-shadow: 1.5px 2px 0 var(--os-edge);
+  font: 700 14px/1.2 var(--face);
+  padding-inline: 13px;
+  gap: 8px;
+}
+.retro .os-taskbar .os-start {
+  font-weight: 820;
+}
+.retro .os-taskbar :is(button.os-start, button.os-task):active,
+.retro .os-taskbar .os-task[aria-pressed="true"],
+.retro .os-taskbar .os-start[aria-expanded="true"] {
+  translate: none;
+  box-shadow: inset 0 2px 3px #14153629;
+}
+.retro .os-taskbar .os-tray a {
+  border-radius: 6px;
+  text-decoration: none;
+  font: 700 14px var(--face);
+}
+.retro .os-taskbar .os-tray {
+  gap: 18px;
+}
+.retro .os-taskbar .os-tasks {
+  scrollbar-width: none;
+}
+.retro .os-taskbar .os-tasks button:focus-visible {
+  outline-offset: 0;
+}
+.retro .os-taskbar .os-tasks button svg {
+  width: 19px;
+  height: 19px;
+}
+.yash-os .start-panel {
+  overflow: auto;
+}
+.yash-os .start-panel :is(button, a):focus-visible {
+  outline-offset: -3px;
+}
+.mac .start-panel .owner b,
+.mac .start-panel .owner small {
+  font-family: var(--face);
+}
+.yash-os .start-panel .start-items :is(button, a) {
+  gap: 13px;
+  font: 650 15px/1.15 var(--face);
+  min-height: 40px;
+}
+.mac .start-panel .start-items :is(button, a) {
+  font-weight: 500;
+}
+.yash-os .start-panel .start-tools button {
+  font: 650 14px var(--face);
+  gap: 8px;
+  min-height: 38px;
+}
+.mac .dock .dock-tip {
+  z-index: 5;
+}
+.mac .dock :is(a, button):focus-visible {
+  outline-color: white;
+  outline-offset: 2px;
+  border-radius: 20%;
+}
+.mac .dock button:active,
+.mac .dock a:active {
+  translate: 0 0;
+  filter: brightness(0.82);
+}
+.mac .dock .app-tile > svg {
+  pointer-events: none;
+}
+.mac .dock .app-home svg,
+.mac .dock .app-resume svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.mac .dock .app-contact svg {
+  fill: white;
+  stroke: #2383d6;
+}
+.mac .dock .app-experience svg {
+  stroke-width: 1.7;
+}
+.mac .dock [data-running="true"]:after {
+  width: 5px;
+  height: 5px;
+  background: #13213b;
+}
+.mac .os-shortcuts button span:last-child {
+  color: white;
+  background: #05092145;
+  border-radius: 5px;
+  padding: 3px 6px;
+  text-shadow: 0 1px 3px #0007;
+}
+.mac .os-shortcuts button[aria-pressed="true"] span:last-child {
+  color: white;
+  background: #075fc9;
+}
+/* Documents and tools */
+.yash-os .os-window .os-back,
+.yash-os .os-content .os-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 10px;
+  font: 700 14px/1.2 var(--face);
+  color: var(--interactive);
+  background: var(--tint);
+  text-decoration: none;
+  border: 0;
+  border-radius: 7px;
+  margin-bottom: 14px;
+}
+.yash-os .os-window .os-index button {
+  padding: 13px 8px;
+  gap: 15px;
+  border: 0;
+  border-radius: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--os-ink) 14%, transparent);
+}
+.yash-os .os-window .os-index button:last-child {
+  border-bottom: 0;
+}
+.yash-os .os-index button > span:nth-child(2) {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.yash-os .os-index button b {
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+}
+.yash-os .os-window .os-index button small {
+  font: 500 14px/1.3 var(--face);
+  color: var(--os-meta);
+}
+.yash-os .os-window .os-index button > svg:last-child {
+  color: var(--os-meta);
+  stroke-width: 2;
+}
+.yash-os .os-content article details summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 14px/1.2 var(--face);
+  color: var(--interactive);
+  background: var(--tint);
+  padding: 8px 12px 8px 8px;
+  border-radius: 8px;
+  min-height: 38px;
+}
+.yash-os summary::-webkit-details-marker {
+  display: none;
+}
+.yash-os details[open] summary svg {
+  transform: rotate(90deg);
+}
+.yash-os .os-content .os-email {
+  padding: 4px 0;
+  font: 650 16px/1.4 var(--face);
+  color: var(--interactive);
+  text-underline-offset: 4px;
+}
+.yash-os #win-contact .os-actions {
+  margin-top: 16px;
+}
+.yash-os .copy-status:not(:empty) {
+  font: 600 13px/1.4 var(--face);
+  margin-top: 10px;
+}
+.yash-os .os-content .os-social {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid color-mix(in srgb, var(--os-ink) 17%, transparent);
+}
+.yash-os .os-content .os-social a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  gap: 5px;
+  font: 660 14px/1 var(--face);
+  text-decoration: none;
+  color: var(--interactive);
+  padding: 0 9px;
+  border-radius: 7px;
+}
+.yash-os .os-swatches button {
+  overflow: hidden;
+  position: relative;
+  border-radius: 10px;
+  box-shadow: none;
+}
+.yash-os .os-swatches button strong {
+  font: 700 14px/1.2 var(--face);
+  padding: 12px 6px;
+}
+.yash-os .os-swatches .selected-check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  border-radius: 50%;
+  background: var(--os-paper);
+  box-shadow: 0 0 0 2px var(--os-paper);
+}
+.yash-os .os-swatches button[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px var(--os-paper),
+    0 0 0 4px var(--interactive);
+  color: var(--interactive);
+}
+.yash-os .os-swatches button[aria-pressed="true"]:focus-visible {
+  outline-offset: 6px;
+}
+.mac .os-window .os-replay {
+  display: none;
+}
+.yash-os .os-window .os-shell .os-quick {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.yash-os .os-console .os-quick button,
+.yash-os .os-console form button {
+  border: 1px solid #ffffff36;
+  border-radius: 7px;
+  background: #ffffff0d;
+  color: #f5f5ff;
+  font: 500 13px/1.3 var(--os-mono);
+  padding: 8px 11px;
+  min-height: 36px;
+}
+.yash-os .os-window .os-shell .os-console form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.yash-os .os-window .os-console form button {
+  display: inline-flex;
+  place-content: center;
+  padding: 0;
+  align-items: center;
+  min-width: 36px;
+  height: 36px;
+  background: #b4efcd;
+  color: #112a21;
+  border: none;
+}
+.yash-os .os-console label {
+  border: 0;
+  padding: 5px 0;
+  border-bottom: 1px solid #ffffff5c;
+}
+.yash-os .os-console label:focus-within {
+  border-color: #99efbd;
+  box-shadow: none;
+}
+.yash-os .os-shell :is(button, a):focus-visible {
+  outline-color: #a7ecc4;
+}
+@media (hover: hover) {
+  .yash-os .os-window .os-content .os-actions :is(button, a):hover {
+    filter: brightness(0.95);
+  }
+  .retro .os-window .os-content .os-actions :is(button, a):hover {
+    filter: none;
+    translate: 0 -1px;
+    box-shadow: 2px 4px var(--os-edge);
+  }
+  .retro .os-window .os-content .os-actions :is(button, a):active {
+    translate: 1px 2px;
+    box-shadow: 0 1px var(--os-edge);
+  }
+  .retro .os-window .window-buttons button:hover {
+    background: #f8e59e;
+  }
+  .retro .os-window .window-buttons button[data-action="close"]:hover {
+    background: #ff796b;
+  }
+  .retro .os-menu > button:not(.swap, .os-brand):hover,
+  .yash-os .os-window .os-index button:hover,
+  .yash-os .os-social a:hover,
+  .yash-os .os-content summary:hover,
+  .yash-os .os-window .os-back:hover,
+  .yash-os .os-replay:hover {
+    background: var(--tint);
+  }
+  .yash-os .os-shell .os-quick button:hover {
+    background: #ffffff25;
+  }
+  .yash-os .os-console form button:hover {
+    background: #d1fae5;
+  }
+  .yash-os .os-taskbar .os-tray a:hover {
+    color: var(--interactive);
+  }
+  .yash-os.mac .dock :is(button, a):hover > :first-child {
+    transform: translateY(-5%) scale(1.105);
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .yash-os .os-menu {
+    gap: 10px;
+  }
+  .mac .menu-mac .mac-status > svg {
+    display: none;
+  }
+  .mac .menu-mac {
+    gap: 5px;
+  }
+  .mac .menu-mac .mac-status {
+    gap: 8px;
+  }
+}
+@media (min-width: 761px) and (max-width: 990px) {
+  .mac .menu-mac .mac-status time {
+    display: none;
+  }
+  .retro .os-menu {
+    justify-content: flex-start;
+  }
+  .retro .os-menu > button:not(.os-brand, .swap) {
+    font-size: 13px;
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 760px) {
+  .yash-os {
+    --action-font: 750 14px/1.2 var(--face);
+    --action-padding: 14px;
+    --action-gap: 7px;
+    --action-size: 44px;
+  }
+  .mac.yash-os {
+    --action-font: 550 14px/1.2 var(--face);
+  }
+  .mac .menu-mac {
+    padding: 0 12px;
+    gap: 6px;
+  }
+  .mac .menu-mac .mac-status {
+    gap: 9px;
+  }
+  .mac .menu-mac .mac-status button[aria-label="Appearance"] {
+    min-width: 34px;
+  }
+  .mac .os-window .os-bar .window-buttons button {
+    width: 30px;
+    height: 42px;
+  }
+  .mac .os-window .os-bar strong,
+  .mac #win-home .os-bar strong {
+    inset-inline: 98px;
+    font-size: 14px;
+  }
+  .mac .os-window .os-bar {
+    min-height: 44px;
+  }
+  .mac .os-window .os-content.os-intro .os-actions {
+    margin-top: 22px;
+  }
+  .mac .os-shortcuts button span:last-child {
+    font-size: 11px;
+  }
+  .retro .os-menu {
+    padding: 0 12px 5px;
+    grid-template-rows: 46px 38px;
+  }
+  .retro .os-menu > button:not(.os-brand, .swap) {
+    padding-inline: 5px;
+    font: 720 13px/1.1 var(--face);
+    min-height: 34px;
+  }
+  .retro .os-menu > .os-mobile-tools {
+    margin-right: 162px;
+  }
+  .retro .os-window .os-bar {
+    padding: 7px 9px 8px 12px;
+    gap: 8px;
+  }
+  .retro .os-window .os-bar .window-buttons button {
+    width: 30px;
+    height: 30px;
+    position: relative;
+  }
+  .retro .window-buttons button::after {
+    content: "";
+    position: absolute;
+    inset: -7px -5px;
+  }
+  .retro .os-taskbar .os-tray {
+    gap: 0;
+  }
+  .retro .os-taskbar :is(button.os-start, button.os-task) {
+    height: 38px;
+    font-size: 13px;
+    gap: 6px;
+    padding-inline: 9px;
+  }
+  .retro .os-menu .os-brand {
+    font-size: 16px;
+    gap: 6px;
+  }
+  .yash-os .os-console .os-quick {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .yash-os .os-console .os-quick button {
+    padding: 9px 3px;
+    min-height: 40px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .yash-os .os-window .os-shell .os-console form button {
+    width: 40px;
+    height: 40px;
+  }
+  .yash-os .os-content.os-shell {
+    padding: 16px;
+  }
+  .yash-os .os-window .os-index button {
+    padding: 13px 2px;
+    gap: 10px;
+  }
+  .yash-os .os-window .os-index button b {
+    font-size: 16px;
+  }
+  .yash-os .os-window .os-index button small {
+    font-size: 13px;
+  }
+  .yash-os .os-window .os-index button :is(.os-folder, .mac-folder) {
+    width: 39px;
+  }
+  .yash-os .os-content .os-social {
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+  .yash-os .os-content .os-social a {
+    gap: 3px;
+    padding: 0;
+    font-size: 13px;
+  }
+  .yash-os .os-content .os-social svg {
+    width: 13px;
+  }
+  .yash-os .os-content article details summary {
+    min-height: 40px;
+  }
+  .yash-os .os-window .os-back {
+    min-height: 38px;
+    margin-bottom: 12px;
+  }
+  .yash-os .os-window .os-content .os-actions {
+    gap: 10px;
+    row-gap: 12px;
+  }
+  .yash-os .os-content .os-tags li {
+    font-size: 12px;
+  }
+  .yash-os .os-window .os-meta {
+    font-size: 13px;
+  }
+  .yash-os .os-window .os-content h2 {
+    font-size: 20px;
+  }
+  .yash-os .os-window .os-content:not(.os-intro) h1 {
+    font-size: 30px;
+    letter-spacing: -1px;
+  }
+  .yash-os .os-window .os-content:not(.os-intro) p {
+    line-height: 1.46;
+  }
+  .yash-os .os-window .os-content .os-actions :is(button, a) {
+    padding: 0 12px;
+  }
+}
+@media (max-width: 540px) {
+  .retro .os-menu > .os-mobile-tools {
+    margin-right: 154px;
+    gap: 2px;
+  }
+  .retro .os-menu > .os-mobile-tools button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0;
+    gap: 0;
+    width: 36px;
+  }
+  .retro .os-mobile-tools .os-folder {
+    width: 24px;
+  }
+  .yash-os .os-window .os-content .os-actions {
+    display: grid;
+    grid-template-columns: 1.31fr 1fr;
+    width: 100%;
+    gap: 10px;
+  }
+  .yash-os #win-contact .os-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+  .yash-os [data-page="project"] .os-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .yash-os .os-window .os-content .os-actions :is(button, a) {
+    padding: 0 6px;
+    gap: 6px;
+    width: 100%;
+  }
+  .yash-os .os-window .os-content .os-actions :only-child {
+    grid-column: 1/-1;
+  }
+  .yash-os .os-window .os-content .os-actions .cta-text {
+    grid-column: auto;
+  }
+  .yash-os .os-window .os-content .os-actions :is(a, button) svg {
+    width: 16px;
+    height: 16px;
+  }
+  .yash-os .os-window .os-content:not(.os-intro, .os-shell) {
+    padding: 20px;
+  }
+  .yash-os .os-window .os-content .os-list {
+    font-size: 15px;
+    line-height: 1.52;
+  }
+  .yash-os .os-window .os-content .os-actions :is(a, button) {
+    font-size: 14px;
+  }
+  .yash-os [data-page="project"] .os-content .os-actions a {
+    font-size: 13px;
+  }
+  .mac .os-window .os-content.os-intro {
+    padding: 26px 20px;
+  }
+  .retro .os-menu .os-brand {
+    font-size: 15px;
+    gap: 4px;
+  }
+  .mac .os-window .os-content.os-intro .os-lead {
+    font-size: 16px;
+    margin-top: 15px;
+  }
+  .yash-os
+    .os-taskbar
+    .os-tasks:has(button:nth-child(2))
+    .os-task:not([aria-pressed="true"]) {
+    width: 39px;
+    flex: none;
+    padding: 0;
+  }
+  .retro
+    .os-tasks:has(button:nth-child(2))
+    .os-task:not([aria-pressed="true"])
+    span {
+    display: none;
+  }
+}
+@media (max-width: 410px) {
+  .yash-os .os-menu .os-brand svg {
+    width: 22px;
+  }
+  .yash-os button.swap {
+    gap: 6px;
+    height: 40px;
+  }
+  .yash-os button.swap span {
+    font-size: 11.5px;
+  }
+  .retro .os-menu > .os-mobile-tools {
+    margin-right: 142px;
+  }
+  .retro .os-menu {
+    padding-inline: 9px;
+  }
+  .retro .os-menu > button:not(.os-brand, .swap) {
+    font-size: 12.5px;
+    padding-inline: 4px;
+  }
+  .yash-os .os-window[data-page="project"] .os-content .os-actions a {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .yash-os .os-window[data-page="project"] .os-content .os-actions a svg {
+    width: 15px;
+    height: 15px;
+  }
+  .yash-os .os-window .os-content .os-actions :is(a, button) {
+    font-size: 13.5px;
+  }
+}
+@media (max-width: 370px) {
+  .retro .os-menu .os-brand {
+    font-size: 13px;
+    gap: 3px;
+  }
+  .retro .os-menu > .os-mobile-tools {
+    margin-right: 140px;
+    gap: 0;
+  }
+  .retro .os-menu > .os-mobile-tools button {
+    width: 30px;
+  }
+  .retro .os-menu > .os-mobile-tools button svg {
+    width: 21px;
+  }
+  .mac .menu-mac {
+    padding-inline: 8px;
+    gap: 3px;
+  }
+  .mac .menu-mac .mac-status {
+    gap: 5px;
+  }
+  .retro .os-menu > button:not(.os-brand, .swap) {
+    font-size: 12px;
+    padding-inline: 3px;
+  }
+  .yash-os .os-window .os-content:not(.os-shell) {
+    padding-inline: 14px;
+  }
+  .yash-os .os-window .os-content .os-actions :is(a, button) {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .yash-os .os-window .os-content .os-actions {
+    gap: 8px;
+  }
+  .yash-os
+    .os-window[data-page="project"]
+    .os-content
+    .os-actions
+    :is(a, button) {
+    font-size: 12.5px;
+  }
+  .yash-os .os-window .os-content .os-social a {
+    font-size: 12.5px;
+  }
+  .retro .os-taskbar button.os-start {
+    font-size: 0;
+    gap: 0;
+    padding: 0;
+    width: 40px;
+  }
+  .yash-os .os-window .os-content .os-list {
+    font-size: 14px;
+  }
+  .yash-os .os-window .os-bar strong {
+    font-size: 12px;
+  }
+  .mac .os-window .os-bar .window-buttons button {
+    width: 26px;
+  }
+  .mac .os-window .os-bar strong,
+  .mac #win-home .os-bar strong {
+    inset-inline: 85px;
+    font-size: 13px;
+  }
+  .yash-os .os-window .os-index button small {
+    font-size: 12px;
+  }
+  .yash-os .os-console .os-quick button {
+    font-size: 12px;
+  }
+  .yash-os button.swap span {
+    font-size: 11px;
+  }
+  .retro .os-actions .cta-text {
+    letter-spacing: -0.4px;
+  }
+}
+@media (max-width: 760px) and (max-height: 720px) {
+  .yash-os
+    .os-scene:has(.os-window[data-active="true"]:not(#win-home))
+    .os-shortcuts {
+    display: none;
+  }
+  .yash-os .os-content.os-intro {
+    padding-block: 14px;
+  }
+  .mac .os-window .os-content.os-intro {
+    padding-block: 18px;
+  }
+  .yash-os .os-window .os-content.os-intro .os-actions {
+    margin-top: 16px;
+  }
+  .yash-os .os-window .os-intro .os-portrait {
+    width: 58px;
+    height: 58px;
+    margin-bottom: 9px;
+  }
+  .yash-os .os-content.os-intro .os-lead {
+    margin-top: 10px;
+  }
+  .retro .os-intro h1 {
+    font-size: clamp(34px, 10vw, 50px);
+  }
+}
+@media (max-height: 630px) {
+  .yash-os .os-window .os-content.os-intro .os-actions {
+    margin-top: 12px;
+  }
+  .yash-os .os-window .os-content .os-actions :is(a, button) {
+    height: 41px;
+  }
+  .retro .os-content.os-intro {
+    padding-block: 11px;
+  }
+  .retro .os-window .os-intro .os-portrait {
+    width: 46px;
+    height: 46px;
+  }
+  .yash-os .os-window .os-content.os-intro .os-lead {
+    font-size: 15px;
+    line-height: 1.42;
+  }
+  .retro .os-taskbar {
+    padding-block: 7px 9px;
+  }
+}
+@media (max-height: 567px) {
+  .retro .os-taskbar :is(button.os-start, button.os-task) {
+    height: 34px;
+  }
+  .retro .os-taskbar {
+    padding-block: 5px 7px;
+  }
+  .yash-os .os-window .os-content.os-intro .os-actions {
+    margin-top: 9px;
+  }
+  .yash-os .os-window .os-content.os-intro {
+    padding-block: 10px;
+  }
+  .yash-os .os-window .os-content .os-actions :is(a, button) {
+    height: 36px;
+    font-size: 13px;
+    padding-inline: 12px;
+  }
+  .yash-os .os-window .os-content.os-intro .os-lead {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .yash-os .os-window .os-content.os-intro .os-portrait {
+    width: 45px;
+    height: 45px;
+  }
+  .yash-os .os-window .os-bar {
+    min-height: 36px;
+  }
+  .yash-os .os-window .os-content.os-intro h1 {
+    font-size: 29px;
+  }
+  .yash-os .os-window .os-content.os-intro .mac-role {
+    margin-top: 3px;
+  }
+  .yash-os .os-window .os-content.os-intro .os-portrait {
+    margin-bottom: 6px;
+  }
+  .yash-os .os-menu .os-brand {
+    min-height: 38px;
+  }
+  .yash-os .start-panel .start-items :is(a, button) {
+    min-height: 35px;
+    padding-block: 7px;
+  }
+}
+@media (max-height: 430px) and (max-width: 760px) {
+  .retro .os-menu {
+    grid-template-rows: 44px 34px;
+    padding-block: 0;
+  }
+  .retro .os-window .os-bar {
+    padding-block: 4px 5px;
+  }
+  .retro .os-window .os-content.os-intro {
+    padding-block: 7px;
+  }
+}
+@media (max-height: 365px) and (orientation: landscape) {
+  .yash-os .os-window .os-content.os-intro .os-portrait {
+    display: none;
+  }
+  .yash-os .os-menu {
+    grid-template-rows: 40px 34px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yash-os *,
+  .yash-os *:before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media (max-width: 760px) {
+  .retro .os-window .os-bar .window-buttons button::after {
+    content: none;
+  }
+  .retro .os-window .os-bar .window-buttons button {
+    width: 32px;
+    height: 32px;
+  }
+  .retro .os-window .os-bar .window-buttons {
+    gap: 6px;
+  }
+  .retro .os-window .os-bar {
+    padding-block: 6px 7px;
+  }
+  .mac .os-window .os-content.os-intro .os-actions a,
+  .mac .os-window .os-content.os-intro .os-actions button {
+    height: 44px;
+  }
+  .mac .os-window .os-bar .window-buttons button {
+    border-radius: 50%;
+  }
+}
+@media (max-height: 365px) and (orientation: landscape) {
+  .retro .os-menu .os-brand,
+  .retro .os-menu .os-mobile-tools button,
+  .retro .os-menu button.swap {
+    height: 40px;
+    min-height: 0;
+  }
+  .retro .os-menu .os-brand {
+    grid-row: 1;
+  }
+  .retro .os-window .os-bar {
+    padding-block: 3px 4px;
+  }
+  .retro .os-window .os-bar .window-buttons button {
+    width: 28px;
+    height: 28px;
+  }
+  .retro .os-window .os-content.os-intro .os-lead {
+    font-size: 13px;
+    margin-top: 3px;
+  }
+  .retro .os-window .os-content.os-intro h1 {
+    font-size: 24px;
+  }
+  .retro .os-window .os-content.os-intro .os-actions {
+    margin-top: 6px;
+  }
+  .retro .os-window .os-content.os-intro .os-actions :is(a, button) {
+    height: 33px;
+  }
+  .retro .os-window .os-content.os-intro {
+    padding-block: 6px;
+  }
+}
+@media (max-width: 760px) and (max-height: 567px) {
+  .mac .os-window .os-content.os-intro .os-actions a,
+  .mac .os-window .os-content.os-intro .os-actions button {
+    height: 36px;
+  }
+}
+.yash-os .os-actions button,
+.yash-os .os-actions a {
+  font-synthesis: none;
+}
+.yash-os .os-window .os-content.os-intro .os-actions > * {
+  flex-shrink: 0;
+}
+.yash-os .os-window .os-content:focus-visible[tabindex="0"] {
+  outline: 2px solid var(--interactive);
+  outline-offset: -4px;
+}
+.yash-os .os-window .os-index button {
+  border-radius: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--os-ink) 13%, transparent);
+}
+.yash-os .os-window .os-index button:is(:hover, :focus-visible) {
+  border-radius: 8px;
+}
+.os-window[data-active="false"] .os-content {
+  scrollbar-width: none;
+}
+@media (max-width: 760px) {
+  .yash-os .os-window .os-shell .os-quick {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-items: stretch;
+  }
+  .yash-os .os-window .os-shell .os-quick button {
+    width: 100%;
+    font: 500 13px/1.25 var(--os-mono);
+    padding: 10px 4px;
+    min-height: 42px;
+  }
+  .yash-os .os-window .os-shell .os-console label {
+    flex-wrap: nowrap;
+    gap: 5px;
+    min-width: 0;
+  }
+  .yash-os .os-window .os-shell .os-console input {
+    min-width: 0;
+  }
+  .yash-os .os-window .os-shell .os-console label span {
+    flex: none;
+    font-size: 13px;
+  }
+}
+@media (max-width: 540px) {
+  .yash-os .os-window[data-page="project"] .os-content .os-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .yash-os .os-window[data-page="project"] .os-content .os-actions a {
+    padding: 0 5px;
+    font-size: 13px;
+    gap: 6px;
+  }
+  .yash-os .os-window .os-content.os-intro .os-actions {
+    grid-template-columns: minmax(0, 1.29fr) minmax(0, 1fr);
+  }
+  .yash-os .os-window .os-content .os-actions :only-child {
+    grid-column: 1/-1;
+  }
+  .retro .os-menu .os-brand span {
+    display: none;
+  }
+  .retro .os-menu .os-brand {
+    width: 36px;
+    min-height: 40px;
+    justify-content: center;
+  }
+  .retro .os-menu .os-brand svg {
+    width: 25px;
+    height: 25px;
+  }
+  .retro .os-menu > .os-mobile-tools {
+    justify-self: start;
+    margin: 0 0 0 46px;
+    gap: 4px;
+  }
+  .retro .os-menu > .os-mobile-tools button {
+    width: 37px;
+  }
+  .retro .os-menu > .os-mobile-tools button svg {
+    width: 24px;
+  }
+}
+@media (max-width: 370px) {
+  .yash-os .os-window .os-shell .os-quick button {
+    font-size: 12px;
+  }
+  .retro .os-menu > .os-mobile-tools {
+    margin-left: 42px;
+    gap: 1px;
+  }
+  .yash-os .os-window[data-page="project"] .os-content .os-actions a {
+    font-size: 12.5px;
+    gap: 5px;
+  }
+}
+.mac .menu-mac .mac-status time span + span {
+  margin-inline-start: 10px;
+}
+@media (max-width: 1120px) {
+  .mac .menu-mac .mac-status > svg {
+    display: none;
+  }
+}
+@media (max-width: 1000px) {
+  .mac .menu-mac .mac-status time {
+    display: none;
+  }
+}
+@media (hover: none) and (pointer: coarse) {
+  .mac .os-window .os-bar .window-buttons button {
+    min-width: 30px;
+  }
+  .mac .os-window .os-bar strong {
+    inset-inline: 106px;
+  }
+  .mac #win-home .os-bar strong {
+    left: 204px;
+  }
+  .mac .dock :is(button, a):hover > :first-child {
+    transform: none;
+  }
+  .mac .dock .dock-tip {
+    display: none;
+  }
+}
+@media (hover: none) and (pointer: coarse) and (max-width: 760px) {
+  .mac #win-home .os-bar strong {
+    inset-inline: 100px;
+  }
+  .mac .os-window .os-bar strong {
+    inset-inline: 99px;
+  }
+}
+@media (hover: none) and (pointer: coarse) and (max-width: 370px) {
+  .mac .os-window .os-bar .window-buttons button {
+    min-width: 27px;
+  }
+  .mac #win-home .os-bar strong,
+  .mac .os-window .os-bar strong {
+    inset-inline: 87px;
+    font-size: 13px;
+  }
+}
+/* The pointer target is larger than the light, independent of the screen scale. */
+.mac .os-window .os-bar .window-buttons button .traffic-light {
+  display: block;
+  width: 14px;
+  height: 14px;
+  opacity: 1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.mac .traffic-light path {
+  opacity: 0;
+}
+.mac .window-buttons:is(:hover, :focus-within) .traffic-light path {
+  opacity: 1;
+}
+.mac .window-buttons button:active .traffic-light {
+  filter: brightness(0.85);
+}
+.mac .os-window .os-bar .window-buttons button:focus-visible {
+  outline: 2px solid var(--interactive);
+  outline-offset: -3px;
+  border-radius: 7px;
+}
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  .mac .os-window .os-bar .window-buttons button .traffic-light {
+    width: 16px;
+    height: 16px;
+  }
+  .mac .window-buttons .traffic-light path {
+    opacity: 1;
+  }
+}

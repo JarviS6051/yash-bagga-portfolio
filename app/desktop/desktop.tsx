@@ -1,4 +1,14 @@
 "use client";
+import {
+  MacBackground,
+  MacFolder,
+  StartMenu,
+  Sidebar,
+  Dock,
+  MacTop,
+  ModeSwitch,
+} from "./shell";
+import { Glyph } from "@/components/ui/glyph";
 
 import { profile } from "@/data/profile";
 import { siteConfig } from "@/config/site";
@@ -21,12 +31,12 @@ import {
 import { Personalize, Portrait, Startup, ToolIcon } from "./personalize";
 import {
   files,
+  findTheme,
   library,
   frontmost,
   makeWindow,
   windowReducer,
   titleFor,
-  findTheme,
   type Theme,
   type Screen,
   type WindowState,
@@ -63,7 +73,7 @@ function DelhiClock() {
   }, []);
   return (
     <span className="os-clock">
-      <span aria-hidden="true">◷</span> Delhi {time}
+      <Glyph name="clock" size={17} /> Delhi {time}
     </span>
   );
 }
@@ -78,8 +88,61 @@ function Icon({ page }: { page: Screen }) {
   );
 }
 
+// Draw the circle and its mark in a single coordinate system centered at (7, 7).
+const trafficLights = {
+  close: {
+    fill: "#ff5f57",
+    stroke: "#821e19",
+    path: "M4.35 4.35 9.65 9.65 M9.65 4.35 4.35 9.65",
+  },
+  minimize: { fill: "#febc2e", stroke: "#704500", path: "M3.85 7 H10.15" },
+  zoom: {
+    fill: "#28c840",
+    stroke: "#075b20",
+    path: "M7.9 3.9 H10.1 V6.1 M10.1 3.9 7.9 6.1 M6.1 10.1 H3.9 V7.9 M3.9 10.1 6.1 7.9",
+  },
+  restore: {
+    fill: "#28c840",
+    stroke: "#075b20",
+    path: "M8 3.65 V6 H10.35 M8 6 10.45 3.55 M6 10.35 V8 H3.65 M6 8 3.55 10.45",
+  },
+};
+function TrafficLight({ action }: { action: keyof typeof trafficLights }) {
+  const { fill, stroke, path } = trafficLights[action];
+  return (
+    <svg
+      className="traffic-light"
+      viewBox="0 0 14 14"
+      width="14"
+      height="14"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle
+        cx="7"
+        cy="7"
+        r="6.75"
+        fill={fill}
+        stroke="#00000020"
+        strokeWidth=".5"
+      />
+      <path
+        d={path}
+        fill="none"
+        stroke={stroke}
+        strokeWidth={action === "zoom" || action === "restore" ? 1.12 : 1.32}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function DesktopWindow({
+  mac,
   win,
+  open,
+  resumeUrl,
   active,
   slot,
   raise,
@@ -87,6 +150,9 @@ function DesktopWindow({
   zoom,
   children,
 }: {
+  mac: boolean;
+  open: (p: Screen) => void;
+  resumeUrl: string;
   win: WindowState;
   active: boolean;
   slot: number;
@@ -130,6 +196,7 @@ function DesktopWindow({
       id={"win-" + page}
       aria-label={titleFor(page)}
       data-active={active}
+      data-page={typeof page === "number" ? "project" : page}
       hidden={minimized}
       style={
         {
@@ -143,28 +210,88 @@ function DesktopWindow({
     >
       <div
         className="os-bar"
+        tabIndex={-1}
         onPointerDown={start}
         onPointerMove={move}
         onLostPointerCapture={() => (drag.current = null)}
         onDoubleClick={(e) => {
-          if (!(e.target as Element).closest("button")) zoom();
+          if (!(e.target as Element).closest("button")) {
+            e.currentTarget.focus({ preventScroll: true });
+            zoom();
+          }
         }}
       >
         <Icon page={page} />
-        <strong>{titleFor(page)}</strong>
-        <button aria-label="Minimize" onClick={() => hide(false)}>
-          −
-        </button>
-        <button aria-label={large ? "Restore size" : "Maximize"} onClick={zoom}>
-          {large ? "❐" : "□"}
-        </button>
-        <button aria-label="Close" onClick={() => hide(true)}>
-          ×
-        </button>
+        <strong>
+          {mac
+            ? page === "home"
+              ? "About Me"
+              : titleFor(page).replace(".txt", "")
+            : titleFor(page)}
+        </strong>
+        <div
+          className="window-buttons"
+          role="group"
+          aria-label="Window controls"
+        >
+          {(mac
+            ? (["close", "minimize", "zoom"] as const)
+            : (["minimize", "zoom", "close"] as const)
+          ).map((action) => {
+            const name =
+              action === "zoom"
+                ? large
+                  ? "Restore size"
+                  : "Maximize"
+                : action === "close"
+                  ? "Close"
+                  : "Minimize";
+            const shape =
+              action === "close"
+                ? "M5 5L15 15M5 15L15 5"
+                : action === "minimize"
+                  ? "M4 10H16"
+                  : large
+                    ? "M4 7H13V16H4ZM7 7V4H16V13H13"
+                    : "M5 5H15V15H5Z";
+            return (
+              <button
+                key={action}
+                data-action={action}
+                aria-label={name}
+                title={name}
+                onClick={
+                  action === "zoom" ? zoom : () => hide(action === "close")
+                }
+              >
+                {mac ? (
+                  <TrafficLight
+                    action={action === "zoom" && large ? "restore" : action}
+                  />
+                ) : (
+                  <svg
+                    viewBox="0 0 20 20"
+                    width={20}
+                    height={20}
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d={shape} />
+                  </svg>
+                )}
+              </button>
+            );
+          })}
+        </div>
       </div>
+      {mac && page === "home" && <Sidebar open={open} resumeUrl={resumeUrl} />}
       <div
         className={`os-content${page === "home" ? " os-intro" : page === "terminal" ? " os-shell" : ""}`}
-        tabIndex={-1}
+        tabIndex={page === "skills" ? 0 : -1}
       >
         {children}
       </div>
@@ -172,6 +299,7 @@ function DesktopWindow({
   );
 }
 
+const modeKey = "yash-os-layout";
 const themeKey = "yash-os-theme";
 export function Desktop({
   resumeUrl = siteConfig.resumeUrl,
@@ -185,29 +313,78 @@ export function Desktop({
   ]);
   const active = frontmost(windows);
   const [theme, setTheme] = useState<Theme>("Meadow");
-  const [boot, setBoot] = useState(true);
-  const done = useCallback(() => {
-    setBoot(false);
+  const [boot, setBoot] = useState(false);
+  const [mac, setMac] = useState(true);
+  const [menu, setMenu] = useState(false);
+  function swap() {
+    setMac(!mac);
+    setMenu(false);
     try {
-      sessionStorage.setItem("yash-os-started", "1");
+      localStorage.setItem(modeKey, mac ? "retro" : "mac");
     } catch {
-      /* Storage is optional. */
+      /* Storage may be disabled. */
     }
-  }, []);
+    requestAnimationFrame(() =>
+      document
+        .querySelector<HTMLButtonElement>(".swap")
+        ?.focus({ preventScroll: true }),
+    );
+  }
+  useEffect(() => {
+    if (!menu) return;
+    function outside(e: globalThis.PointerEvent) {
+      if (
+        e.target instanceof Element &&
+        !e.target.closest(".start-panel,.os-start,.fruit")
+      )
+        setMenu(false);
+    }
+    const menuEl = document.getElementById("start-menu");
+    if (menuEl && document.activeElement?.matches(".fruit,.os-start"))
+      menuEl.querySelector("button")?.focus({ preventScroll: true });
+    function handleMenu(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        setMenu(false);
+        document
+          .querySelector<HTMLButtonElement>(".fruit,.os-start")
+          ?.focus({ preventScroll: true });
+      }
+      if (!["ArrowUp", "ArrowDown", "Home", "End", "Tab"].includes(e.key))
+        return;
+      const list = Array.from(
+        menuEl?.querySelectorAll<HTMLElement>("button,a") || [],
+      );
+      if (!list.length) return;
+      const idx = list.indexOf(document.activeElement as HTMLElement);
+      const step = e.key === "ArrowUp" || e.shiftKey ? -1 : 1;
+      const target =
+        e.key === "Home"
+          ? 0
+          : e.key === "End"
+            ? list.length - 1
+            : (idx + step + list.length) % list.length;
+      e.preventDefault();
+      list[target]?.focus();
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", handleMenu, true);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", handleMenu, true);
+    };
+  }, [menu]);
+
+  const done = useCallback(() => setBoot(false), []);
   const home = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    try {
-      const saved = findTheme(localStorage.getItem(themeKey) ?? "");
-      if (saved) {
-        const frame = requestAnimationFrame(() => setTheme(saved));
-        return () => cancelAnimationFrame(frame);
-      }
-    } catch {
-      /* Private browsing can disable storage. */
-    }
-  }, []);
-  useEffect(() => {
     function navigate() {
+      if (location.hash === "#start") {
+        setMac(false);
+        setMenu(true);
+        return;
+      }
       const page = destinations[location.hash];
       if (page !== undefined) {
         dispatch({ type: "open", page });
@@ -215,12 +392,14 @@ export function Desktop({
       }
     }
     const frame = requestAnimationFrame(() => {
-      navigate();
       try {
-        if (sessionStorage.getItem("yash-os-started")) done();
+        setMac(localStorage.getItem(modeKey) !== "retro");
+        const saved = findTheme(localStorage.getItem(themeKey) ?? "");
+        if (saved) setTheme(saved);
       } catch {
         /* Storage is optional. */
       }
+      navigate();
     });
     window.addEventListener("hashchange", navigate);
     return () => {
@@ -233,7 +412,7 @@ export function Desktop({
     try {
       localStorage.setItem(themeKey, name);
     } catch {
-      /* Keep this session's choice. */
+      /* Storage is optional. */
     }
   }
   function focus(page: Screen | undefined) {
@@ -251,6 +430,7 @@ export function Desktop({
     });
   }
   function open(page: Screen) {
+    setMenu(false);
     dispatch({ type: "open", page });
     focus(page);
   }
@@ -261,17 +441,37 @@ export function Desktop({
   useEffect(() => {
     if (boot) return;
     const task = document.querySelector<HTMLElement>(
-      ".os-tasks [aria-pressed=true]",
+      ".os-tasks [aria-pressed=true], .dock [aria-pressed=true]",
     );
-    task?.scrollIntoView({ block: "nearest", inline: "nearest" });
-  }, [active, boot]);
+    const strip = task?.parentElement;
+    if (
+      strip &&
+      task &&
+      task.offsetWidth &&
+      strip.scrollWidth > strip.clientWidth
+    ) {
+      const right = task.offsetLeft + task.offsetWidth - strip.clientWidth;
+      strip.scrollLeft = Math.max(
+        right + 6,
+        Math.min(strip.scrollLeft, task.offsetLeft - 6),
+      );
+    }
+  }, [active, boot, mac]);
   return (
     <main
       id="main-content"
-      className="yash-os"
+      className={mac ? "yash-os mac" : "yash-os retro"}
+      data-menu={menu}
       data-theme={theme}
       onKeyDown={(e) => {
         if (boot) return;
+        if (e.key === "Escape" && menu) {
+          setMenu(false);
+          document
+            .querySelector<HTMLButtonElement>(".fruit,.os-start")
+            ?.focus();
+          return;
+        }
         if (e.key === "Escape" && active !== undefined) {
           if (windows.find((w) => w.page === active)?.large)
             dispatch({ type: "zoom", page: active });
@@ -280,34 +480,65 @@ export function Desktop({
       }}
     >
       {boot && <Startup done={done} />}
-      <nav className="os-menu" aria-label="Desktop" inert={boot}>
-        <button className="os-brand" ref={home} onClick={() => open("home")}>
-          <Mark />
-          Yash OS
-        </button>
-        {(["projects", "experience", "skills", "contact"] as const).map(
-          (key) => (
-            <button
-              key={key}
-              onClick={() => open(key)}
-              aria-current={active === key ? "page" : undefined}
-            >
-              {files[key].split(".")[0]}
-            </button>
-          ),
-        )}
-        <DelhiClock />
-        <div className="os-mobile-tools">
-          {(["terminal", "themes"] as const).map((key) => (
-            <button key={key} onClick={() => open(key)}>
-              <Icon page={key} />
-              {files[key]}
-            </button>
-          ))}
-        </div>
-      </nav>
+      {mac && <MacBackground />}
+      {menu && (
+        <StartMenu
+          mac={mac}
+          open={open}
+          resumeUrl={resumeUrl}
+          exit={() => setMenu(false)}
+        />
+      )}
+      {mac ? (
+        <MacTop
+          boot={boot}
+          open={open}
+          setMenu={setMenu}
+          menu={menu}
+          home={home}
+          swap={swap}
+        />
+      ) : (
+        <nav className="os-menu" aria-label="Desktop" inert={boot}>
+          <button
+            className="os-brand"
+            aria-label="Yash OS home"
+            ref={home}
+            onClick={() => open("home")}
+          >
+            <Mark />
+            <span>Yash OS</span>
+          </button>
+          {(["projects", "experience", "skills", "contact"] as const).map(
+            (key) => (
+              <button
+                key={key}
+                onClick={() => open(key)}
+                aria-current={active === key ? "page" : undefined}
+              >
+                {files[key].split(".")[0]}
+              </button>
+            ),
+          )}
+          <DelhiClock />
+          <ModeSwitch mac={mac} swap={swap} />
+          <div className="os-mobile-tools">
+            {(["terminal", "themes"] as const).map((key) => (
+              <button
+                key={key}
+                aria-label={files[key]}
+                title={files[key]}
+                onClick={() => open(key)}
+              >
+                <Icon page={key} />
+                {files[key]}
+              </button>
+            ))}
+          </div>
+        </nav>
+      )}
       <div className="os-scene" inert={boot}>
-        {wallpaper}
+        {!mac && wallpaper}
         <nav className="os-shortcuts" aria-label="Project folders">
           {library.map((p, i) => (
             <button
@@ -315,16 +546,19 @@ export function Desktop({
               aria-pressed={active === i}
               onClick={() => open(i)}
             >
-              <Folder index={i} />
+              {mac ? <MacFolder /> : <Folder index={i} />}
               <span>{p.title}</span>
             </button>
           ))}
         </nav>
-        <div className="os-area">
+        <div className="os-area" inert={menu}>
           {windows.map((win, slot) => {
             const { page } = win;
             return (
               <DesktopWindow
+                mac={mac}
+                open={open}
+                resumeUrl={resumeUrl}
                 key={page}
                 win={win}
                 slot={slot}
@@ -356,17 +590,34 @@ export function Desktop({
                 ) : page === "home" ? (
                   <>
                     <Portrait />
-                    <h1 aria-label="Hi, I’m Yash Bagga.">Hi, I’m Yash.</h1>
-                    <p className="os-lead">
-                      I’m a backend engineer in Delhi. I build APIs and
-                      background jobs with Go and PostgreSQL.
-                    </p>
+                    {mac ? (
+                      <>
+                        <h1>Yash Bagga</h1>
+                        <div className="mac-role">
+                          Backend Engineer <span>·</span> Delhi, India
+                        </div>
+                        <p className="os-lead">
+                          I build APIs and background jobs with Go and
+                          PostgreSQL.
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <h1 aria-label="Hi, I’m Yash Bagga.">Hi, I’m Yash.</h1>
+                        <p className="os-lead">
+                          I’m a backend engineer in Delhi. I build APIs and
+                          background jobs with Go and PostgreSQL.
+                        </p>
+                      </>
+                    )}
                     <div className="os-actions">
                       <button onClick={() => open("projects")}>
-                        Explore projects <span>→</span>
+                        <span className="cta-text">Explore projects</span>{" "}
+                        <Glyph name="right" size={18} />
                       </button>
                       <a download="Yash_Bagga_Resume.pdf" href={resumeUrl}>
-                        Résumé <span>↓</span>
+                        <Glyph name="download" size={17} />
+                        Résumé
                       </a>
                     </div>
                   </>
@@ -376,7 +627,12 @@ export function Desktop({
                       <span role="status">Opening {titleFor(page)}…</span>
                     }
                   >
-                    <Documents page={page} open={open} siteUrl={siteUrl} />
+                    <Documents
+                      mac={mac}
+                      page={page}
+                      open={open}
+                      siteUrl={siteUrl}
+                    />
                   </Suspense>
                 )}
               </DesktopWindow>
@@ -396,53 +652,80 @@ export function Desktop({
           ))}
         </nav>
       </div>
-      <div className="os-taskbar" inert={boot}>
-        <button className="os-start" onClick={() => open("home")}>
-          <Mark /> Home
-        </button>
-        <nav className="os-tasks" aria-label="Open windows">
-          {windows.map(({ page, minimized }) => (
-            <button
-              key={page}
-              className="os-task"
-              aria-label={`${page === active ? "Minimize" : minimized ? "Restore" : "Switch to"} ${titleFor(page)}`}
-              aria-controls={"win-" + page}
-              aria-pressed={page === active}
-              onClick={() => (page === active ? hide(page, false) : open(page))}
-            >
-              <Icon page={page} />
-              <span>{titleFor(page)}</span>
-            </button>
-          ))}
-        </nav>
-        <div className="os-tray">
-          <a href={profile.socialLinks.github} target="_blank" rel="noreferrer">
-            GitHub ↗
-          </a>
-          <a
-            href={profile.socialLinks.linkedin}
-            target="_blank"
-            rel="noreferrer"
+      {mac ? (
+        <Dock
+          boot={boot}
+          open={open}
+          windows={windows}
+          active={active}
+          resumeUrl={resumeUrl}
+          hide={hide}
+        />
+      ) : (
+        <div className="os-taskbar" inert={boot}>
+          <button
+            className="os-start"
+            aria-label="Start"
+            aria-controls={menu ? "start-menu" : undefined}
+            aria-expanded={menu}
+            onClick={() => setMenu(!menu)}
           >
-            LinkedIn ↗
-          </a>
-          <a href={`mailto:${profile.email}`} aria-label="Email Yash">
-            <svg
-              width="24"
-              height="20"
-              viewBox="0 0 24 20"
-              fill="#ffdb83"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinejoin="round"
-              aria-hidden="true"
+            <svg width="20" height="20" viewBox="0 0 22 22" fill="currentColor">
+              <path d="M1 1h9v9H1zm11 0h9v9h-9zM1 12h9v9H1zm11 0h9v9h-9z" />
+            </svg>{" "}
+            Start
+          </button>
+          <nav className="os-tasks" aria-label="Open windows">
+            {windows.map(({ page, minimized }) => (
+              <button
+                key={page}
+                className="os-task"
+                title={titleFor(page)}
+                aria-label={`${page === active ? "Minimize" : minimized ? "Restore" : "Switch to"} ${titleFor(page)}`}
+                aria-controls={"win-" + page}
+                aria-pressed={page === active}
+                onClick={() =>
+                  page === active ? hide(page, false) : open(page)
+                }
+              >
+                <Icon page={page} />
+                <span>{titleFor(page)}</span>
+              </button>
+            ))}
+          </nav>
+          <div className="os-tray">
+            <a
+              href={profile.socialLinks.github}
+              target="_blank"
+              rel="noreferrer"
             >
-              <rect x="1" y="2" width="22" height="16" rx="2" />
-              <path d="M2 3L12 11 22 3" />
-            </svg>
-          </a>
+              GitHub <Glyph name="link" size={15} />
+            </a>
+            <a
+              href={profile.socialLinks.linkedin}
+              target="_blank"
+              rel="noreferrer"
+            >
+              LinkedIn <Glyph name="link" size={15} />
+            </a>
+            <a href={`mailto:${profile.email}`} aria-label="Email Yash">
+              <svg
+                width="24"
+                height="20"
+                viewBox="0 0 24 20"
+                fill="#ffdb83"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="1" y="2" width="22" height="16" rx="2" />
+                <path d="M2 3L12 11 22 3" />
+              </svg>
+            </a>
+          </div>
         </div>
-      </div>
+      )}
     </main>
   );
 }

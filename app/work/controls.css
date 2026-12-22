@@ -1,0 +1,256 @@
+/* Case studies share the same sizing principles as the desktop. */
+.wm-case .back-link,
+.wm-case .wm-case__links a,
+.wm-case .demo-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  border-radius: 9px;
+  padding: 10px 15px;
+  font: 700 14px/1.35 var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+  transition:
+    background-color 0.15s,
+    box-shadow 0.15s,
+    color 0.15s;
+}
+.wm-case .back-link,
+.wm-case .wm-case__links a,
+.wm-case .demo-button:not(.demo-button--primary) {
+  border: 1px solid #ffffff40;
+  background: #ffffff08;
+  color: var(--ivory);
+}
+.wm-case .back-link svg,
+.wm-case .wm-case__links a svg,
+.wm-case .demo-button svg {
+  flex: none;
+}
+.wm-case .demo-button--primary {
+  color: #0b2016;
+  border: 1px solid var(--mint);
+  background: var(--mint);
+}
+.wm-case .demo-button:active,
+.wm-case .back-link:active,
+.wm-case .wm-case__links a:active {
+  transform: translateY(1px);
+}
+.wm-case .architecture-explorer__flow,
+.wm-case .lifecycle,
+.wm-case .role-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  overflow: visible;
+  border: none;
+}
+.wm-case .role-tabs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.wm-case .architecture-explorer__flow::before {
+  display: none;
+}
+.wm-case :is(.architecture-explorer__flow, .lifecycle, .role-tabs) button {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 74px;
+  margin: 0;
+  padding: 10px 4px;
+  min-width: 0;
+  border: 1px solid #ffffff30;
+  border-radius: 8px;
+  background: #ffffff05;
+  color: #c9cec8;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: center;
+  cursor: pointer;
+  font: 650 13px/1.3 var(--font-sans);
+  overflow-wrap: anywhere;
+  transition:
+    color 0.12s,
+    border-color 0.12s,
+    background-color 0.12s;
+}
+.wm-case .role-tabs button {
+  min-height: 44px;
+}
+.wm-case .architecture-explorer__flow button strong {
+  font: inherit;
+}
+.wm-case :is(.architecture-explorer__flow, .lifecycle) button span {
+  display: block;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  opacity: 0.87;
+  box-shadow: none;
+  width: auto;
+  height: auto;
+  border: 0;
+  background: none;
+  font: 500 11px/1 var(--font-mono);
+}
+.wm-case .lifecycle button.lifecycle__stage--active {
+  color: var(--mint);
+}
+.wm-case
+  :is(.architecture-explorer__flow, .lifecycle)
+  button:is([aria-selected="true"], [aria-current="step"]) {
+  background: #9ee6b315;
+  color: var(--mint);
+  border-color: var(--mint);
+}
+.wm-case .role-tabs button[aria-selected="true"] {
+  background: #ff806c14;
+  color: #ffab9e;
+  border-color: var(--coral);
+}
+.wm-case .case-demo__readout {
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.wm-case :is(.case-demo__readout, .architecture-explorer__detail) > span,
+.wm-case .contract-flow__step > span {
+  font-size: 11px;
+  line-height: 1.4;
+}
+.wm-case .technical-frame__label span,
+.wm-case .case-demo__live {
+  font-size: 11px;
+  line-height: 1.4;
+}
+.wm-case .case-demo__heading h3 {
+  line-height: 1.22;
+}
+.wm-case .case-demo__controls {
+  gap: 10px;
+}
+.wm-case :is(a, button):focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .wm-case
+    :is(.architecture-explorer__flow, .lifecycle, .role-tabs)
+    button:hover,
+  .wm-case .back-link:hover,
+  .wm-case .wm-case__links a:hover,
+  .wm-case .demo-button:not(.demo-button--primary):hover {
+    background: #ffffff10;
+    color: #fff;
+    border-color: #ffffff83;
+  }
+  .wm-case .demo-button--primary:hover {
+    background: #c1f8cf;
+  }
+}
+@media (max-width: 860px) {
+  .wm-case :is(.architecture-explorer__flow, .lifecycle) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .wm-case :is(.architecture-explorer__flow, .lifecycle) button {
+    grid-column: span 2;
+    min-height: 58px;
+  }
+  .wm-case
+    :is(.architecture-explorer__flow, .lifecycle)
+    button:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+  .wm-case .wm-case__architecture .technical-frame,
+  .wm-case .case-demo {
+    padding-inline: 14px;
+  }
+  .wm-case .wm-case__architecture .technical-frame > .technical-frame__label,
+  .wm-case .case-demo > .technical-frame__label {
+    margin-inline: -14px;
+  }
+  .wm-case .technical-frame__label {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 540px) {
+  .wm-case :is(.architecture-explorer__flow, .lifecycle, .role-tabs) button {
+    font-size: 12px;
+  }
+  .wm-case .case-demo__controls button {
+    flex: 1 0 auto;
+    font-size: 13px;
+  }
+  .wm-case .contract-flow__step {
+    padding: 12px;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  .wm-case .architecture-explorer__detail {
+    padding: 16px;
+  }
+  .wm-case .wm-case__meta .technical-frame {
+    min-width: 0;
+  }
+  .wm-case .technical-frame__label span {
+    font-size: 10px;
+  }
+  .wm-case .wm-case__hero .wm-case__links {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .wm-case .wm-case__hero .wm-case__links a {
+    width: 100%;
+  }
+}
+@media (max-width: 379px) {
+  .wm-case .architecture-explorer__flow,
+  .wm-case .lifecycle {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wm-case :is(.architecture-explorer__flow, .lifecycle) button:nth-child(n) {
+    grid-column: span 1;
+  }
+  .wm-case :is(.architecture-explorer__flow, .lifecycle) button:last-child {
+    grid-column: 1/-1;
+    min-height: 48px;
+  }
+  .wm-case .role-tabs button {
+    font-size: 11.5px;
+    padding-inline: 2px;
+  }
+  .wm-case .role-tabs {
+    gap: 4px;
+  }
+}
+body:has(.wm-case) {
+  overflow-x: clip;
+}
+main.wm-case::before {
+  animation: none;
+  transform: none;
+}
+.wm-case .contract-flow__step:not(:last-child)::after {
+  right: 5px;
+  top: 16px;
+  font-size: 12px;
+}
+.wm-case .contract-flow__step {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.wm-case .contract-flow__step span {
+  display: block;
+  padding-right: 8px;
+}
+@media (max-width: 960px) {
+  .wm-case .contract-flow__step:not(:last-child)::after {
+    display: none;
+  }
+}

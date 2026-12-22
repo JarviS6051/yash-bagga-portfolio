@@ -43,7 +43,7 @@ export function ArchitectureExplorer({ steps }: { steps: ArchitectureStep[] }) {
       >
         {steps.map((step, index) => (
           <button
-            aria-controls={`architecture-panel-${index}`}
+            aria-controls="architecture-panel"
             aria-selected={index === activeIndex}
             id={`architecture-tab-${index}`}
             key={step.label}
@@ -67,7 +67,7 @@ export function ArchitectureExplorer({ steps }: { steps: ArchitectureStep[] }) {
           aria-labelledby={`architecture-tab-${activeIndex}`}
           className="architecture-explorer__detail"
           exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
-          id={`architecture-panel-${activeIndex}`}
+          id="architecture-panel"
           initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
           key={active.label}
           role="tabpanel"

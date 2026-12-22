@@ -1,5 +1,6 @@
-import { ArchitectureExplorer } from "@/components/case-study/architecture-explorer";
-import { CaseDemo } from "@/components/case-study/case-demo";
+import { Glyph } from "@/components/ui/glyph";
+import { ArchitectureExplorer } from "./architecture-explorer";
+import { CaseDemo } from "./case-demo";
 import { Reveal } from "@/components/motion/reveal";
 import { Badge } from "@/components/ui/badge";
 import { TechnicalFrame } from "@/components/ui/technical-frame";
@@ -26,7 +27,8 @@ export function CaseStudyPage({
           {/* vinext serves this internal route without the Next client-link proxy. */}
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a className="back-link" href="/#work">
-            <span aria-hidden="true">←</span>Back to selected systems
+            <Glyph name="left" />
+            Back to projects
           </a>
           <Reveal className="wm-case__title">
             <p className="eyebrow">{study.kicker}</p>
@@ -58,7 +60,7 @@ export function CaseStudyPage({
                   target="_blank"
                 >
                   {link.label}
-                  <span aria-hidden="true">↗</span>
+                  <Glyph name="link" />
                 </a>
               ))}
             </div>
@@ -158,7 +160,7 @@ export function CaseStudyPage({
           <p className="eyebrow">{"// CONTINUE EXPLORING"}</p>
           <a href={project.slug === "repex" ? "/work/exkuu" : "/work/repex"}>
             Next case study: {project.slug === "repex" ? "ExKuu" : "Repex"}
-            <span aria-hidden="true">↗</span>
+            <Glyph name="link" />
           </a>
         </div>
       </section>

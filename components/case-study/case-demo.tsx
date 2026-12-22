@@ -1,4 +1,5 @@
 "use client";
+import { Glyph } from "@/components/ui/glyph";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useRef, useState } from "react";
@@ -87,7 +88,7 @@ function JobLifecycle({
           type="button"
         >
           {complete ? demo.resetLabel : demo.actionLabel}
-          <span aria-hidden="true">→</span>
+          <Glyph name={complete ? "reload" : "right"} size={17} />
         </button>
         {activeIndex > 0 && !complete ? (
           <button
@@ -164,7 +165,7 @@ function RoleContracts({
       <div aria-label="Prediction role" className="role-tabs" role="tablist">
         {demo.roles.map((role, index) => (
           <button
-            aria-controls={`role-panel-${role.id}`}
+            aria-controls="role-panel"
             aria-selected={role.id === activeId}
             id={`role-tab-${role.id}`}
             key={role.id}
@@ -187,7 +188,7 @@ function RoleContracts({
           aria-labelledby={`role-tab-${active.id}`}
           className="contract-flow"
           exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
-          id={`role-panel-${active.id}`}
+          id="role-panel"
           initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
           key={active.id}
           role="tabpanel"

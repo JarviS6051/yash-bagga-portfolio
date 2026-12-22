@@ -27,13 +27,21 @@ test("server-renders the desktop homepage and project fallback", async () => {
     html,
     /<title>Yash Bagga — Software Engineer Portfolio<\/title>/i,
   );
-  assert.match(html, /Starting Yash OS/);
-  assert.match(html, /<strong>Yash Bagga<\/strong>/);
-  assert.equal(html.match(/<img[^>]+src="\/yash-bagga\.webp"/g)?.length, 2);
-  assert.match(html, /README.txt/);
-  assert.match(html, /I’m a backend engineer in Delhi/);
+  assert.match(html, /class="yash-os mac"/);
+  assert.match(
+    html,
+    /<button[^>]+role="switch"[^>]+aria-checked="true"[^>]+aria-label="macOS layout"/,
+  );
+  assert.match(html, /Switch to Yash OS/);
+  assert.match(html, /<h1>Yash Bagga<\/h1>/);
+  assert.equal(html.match(/<img[^>]+src="\/yash-bagga\.webp"/g)?.length, 1);
+  assert.match(html, /About Me/);
+  assert.match(html, /I build APIs and background jobs with Go and PostgreSQL/);
   assert.match(html, /Terminal/);
-  assert.match(html, /Themes/);
+  assert.match(html, /Appearance/);
+  for (const action of ["minimize", "zoom", "close"]) {
+    assert.match(html, new RegExp('data-action="' + action + '"'));
+  }
   assert.match(html, /<noscript>/);
   assert.match(html, /\/work\/repex/);
   assert.match(html, /\/work\/exkuu/);

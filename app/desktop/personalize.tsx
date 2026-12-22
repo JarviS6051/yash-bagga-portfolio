@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { profile } from "@/data/profile";
+import { Mark } from "./art";
 import { themes, type ThemeControls } from "./model";
 
 export function Portrait() {
@@ -36,12 +36,12 @@ export function Startup({ done }: { done: () => void }) {
   return (
     <div className="os-boot" role="dialog" aria-label="Starting Yash OS">
       <div className="os-splash">
-        <Portrait />
-        <strong>{profile.name}</strong>
+        <Mark />
+        <strong>Yash OS</strong>
         <div className="os-progress">
           <i />
         </div>
-        <span>Starting Yash OS…</span>
+        <span>Starting desktop…</span>
       </div>
       <button onClick={done}>Skip intro ↵</button>
     </div>
@@ -112,13 +112,44 @@ export function Personalize({
             </span>
             <strong>
               {name}
-              {theme === name ? " ✓" : ""}
+              {theme === name && (
+                <svg
+                  viewBox="0 0 20 20"
+                  width="17"
+                  height="17"
+                  aria-hidden="true"
+                  className="selected-check"
+                >
+                  <circle cx="10" cy="10" r="10" fill="currentColor" />
+                  <path
+                    d="m5 10 3 3 7-7"
+                    stroke="var(--os-paper)"
+                    fill="none"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              )}
             </strong>
           </button>
         ))}
       </div>
       <button className="os-replay" onClick={replay}>
-        ↻ Replay startup
+        <svg
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" />
+        </svg>{" "}
+        Replay startup
       </button>
     </>
   );
