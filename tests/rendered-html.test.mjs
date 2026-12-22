@@ -2,6 +2,27 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
 
+function assertTabIcons(html) {
+  const links = html.match(/<link\b[^>]*rel="icon"[^>]*>/gi) ?? [];
+  assert.equal(links.length, 2);
+  for (const [type, size] of [
+    ["image/svg+xml", "any"],
+    ["image/png", "32x32"],
+  ]) {
+    const tag = links.find((link) => link.includes(`type="${type}"`));
+    assert.ok(tag?.includes(`sizes="${size}"`));
+    const origin = "https://yash-bagga-backend-portfolio-lac.vercel.app";
+    const url = new URL(tag.match(/href="([^"]+)"/)[1], origin);
+    assert.equal(url.origin, origin);
+    const path = url.pathname;
+    assert.match(path, /^\/yb-[a-f0-9]+\.(svg|png)$/);
+    const asset = readFileSync(new URL("../public" + path, import.meta.url));
+    if (size === "any") assert.match(asset.toString(), /<svg\b/);
+    else
+      assert.equal(`${asset.readUInt32BE(16)}x${asset.readUInt32BE(20)}`, size);
+  }
+}
+
 function assertShareImage(html) {
   const tags = html.match(/<meta\b[^>]+>/gi) ?? [];
   const values = (key) =>
@@ -55,6 +76,7 @@ test("server-renders the desktop homepage and project fallback", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
+  assertTabIcons(html);
   assertShareImage(html);
   assert.match(
     html,
@@ -100,6 +122,7 @@ for (const [slug, expected, demo] of [
     const response = await render(`/work/${slug}`);
     assert.equal(response.status, 200);
     const html = await response.text();
+    assertTabIcons(html);
     assertShareImage(html);
     assert.match(html, new RegExp(expected));
     assert.match(html, /Trace the system/);

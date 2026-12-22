@@ -13,7 +13,17 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
-  icons: { icon: "/favicon.png" },
+  icons: {
+    icon: [
+      { url: "/yb-64d34d75.png", type: "image/png", sizes: "32x32" },
+      { url: "/yb-64d34d75.svg", type: "image/svg+xml", sizes: "any" },
+    ],
+    apple: {
+      url: "/apple-touch-icon.png",
+      type: "image/png",
+      sizes: "180x180",
+    },
+  },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
