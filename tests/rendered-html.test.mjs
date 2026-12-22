@@ -17,22 +17,24 @@ async function render(path = "/") {
   );
 }
 
-test("server-renders the recruiter-focused homepage", async () => {
+test("server-renders the desktop homepage and project fallback", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>Yash Bagga — Backend Engineer<\/title>/i);
-  assert.match(html, /Backend systems/);
-  assert.match(html, /built for/);
-  assert.match(html, /Two systems\. Real engineering tradeoffs\./);
-  assert.match(html, /Production ownership, end to end\./);
-  assert.match(html, /Software Engineer Intern/);
-  assert.doesNotMatch(html, /Software Developer Intern/);
-  assert.match(html, /Follow a durable job/);
-  assert.match(html, /Inspect three prediction contracts/);
-  assert.match(html, /Kumpanio Private Limited/);
+  assert.match(
+    html,
+    /<title>Yash Bagga — Software Engineer Portfolio<\/title>/i,
+  );
+  assert.match(html, /Yash OS/);
+  assert.match(html, /README.txt/);
+  assert.match(html, /I’m a backend engineer in Delhi/);
+  assert.match(html, /Terminal/);
+  assert.match(html, /Themes/);
+  assert.match(html, /<noscript>/);
+  assert.match(html, /\/work\/repex/);
+  assert.match(html, /\/work\/exkuu/);
   assert.match(html, /Repex/);
   assert.match(html, /ExKuu/);
   assert.match(html, /application\/ld\+json/);

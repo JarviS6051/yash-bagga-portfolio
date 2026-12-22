@@ -1,9 +1,6 @@
-import { AboutContact } from "@/components/sections/about-contact";
-import { Capabilities } from "@/components/sections/capabilities";
-import { ExperienceSection } from "@/components/sections/experience-section";
-import { FeaturedWork } from "@/components/sections/featured-work";
-import { Hero } from "@/components/sections/hero";
-import { Metrics } from "@/components/sections/metrics";
+import { Desktop } from "./desktop/desktop";
+import "./desktop/desktop.css";
+import { projects } from "@/data/projects";
 import { profile } from "@/data/profile";
 import { siteConfig } from "@/config/site";
 
@@ -40,17 +37,33 @@ export default function Home() {
   );
 
   return (
-    <main id="main-content">
+    <>
       <script
         dangerouslySetInnerHTML={{ __html: serializedStructuredData }}
         type="application/ld+json"
       />
-      <Hero />
-      <Metrics />
-      <FeaturedWork />
-      <ExperienceSection />
-      <Capabilities />
-      <AboutContact />
-    </main>
+      <Desktop />
+      <noscript>
+        <style>{".yash-os, .skip-link {display:none!important}"}</style>
+        <article className="os-static">
+          <h1>{profile.name}</h1>
+          <p>{profile.biography[0]}</p>
+          <a href={siteConfig.resumeUrl}>Download résumé</a> ·{" "}
+          <a href={`mailto:${profile.email}`}>Email Yash</a> ·{" "}
+          <a href={profile.socialLinks.github}>GitHub</a>
+          {projects.map((project) => (
+            <section key={project.slug}>
+              <h2>{project.title}</h2>
+              <p>{project.description}</p>
+              {project.links.map((link) => (
+                <a href={link.href} key={link.href}>
+                  {link.label} ↗{" "}
+                </a>
+              ))}
+            </section>
+          ))}
+        </article>
+      </noscript>
+    </>
   );
 }

@@ -17,7 +17,7 @@ export function CaseStudyPage({
   );
 
   return (
-    <main className="case-study wm-case">
+    <main id="main-content" className="case-study wm-case">
       <header className="wm-case__hero">
         <div aria-hidden="true" className="wm-grid" />
         <span aria-hidden="true" className="crosshair crosshair--tl" />
