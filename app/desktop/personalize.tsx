@@ -1,11 +1,26 @@
 import { useEffect } from "react";
-import { Mark } from "./art";
+import { profile } from "@/data/profile";
 import { themes, type ThemeControls } from "./model";
+
+export function Portrait() {
+  // Both windows share a single pre-sized WebP, with the name in adjacent text.
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      className="os-portrait"
+      src="/yash-bagga.webp"
+      width={76}
+      height={76}
+      fetchPriority="high"
+      alt=""
+    />
+  );
+}
 
 export function Startup({ done }: { done: () => void }) {
   useEffect(() => {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const id = setTimeout(done, reduced ? 0 : 1380);
+    const id = setTimeout(done, reduced ? 0 : 800);
     const skip = (e: KeyboardEvent) => {
       if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
         e.preventDefault();
@@ -21,12 +36,12 @@ export function Startup({ done }: { done: () => void }) {
   return (
     <div className="os-boot" role="dialog" aria-label="Starting Yash OS">
       <div className="os-splash">
-        <Mark />
-        <strong>Yash OS</strong>
+        <Portrait />
+        <strong>{profile.name}</strong>
         <div className="os-progress">
           <i />
         </div>
-        <span>Starting desktop…</span>
+        <span>Starting Yash OS…</span>
       </div>
       <button onClick={done}>Skip intro ↵</button>
     </div>

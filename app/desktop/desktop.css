@@ -302,12 +302,24 @@ body:has(.yash-os) {
   justify-content: safe center;
   padding-block: clamp(28px, 5vh, 54px);
 }
-.os-wave {
-  font: clamp(42px, 6.8vh, 68px)/1.15 sans-serif;
-  width: fit-content;
-  transform-origin: bottom right;
-  transform: rotate(-8deg);
+.os-portrait {
+  display: block;
+  flex: none;
+  background: var(--os-paper);
+  border: var(--os-line);
+  border-radius: 15px;
+  box-shadow: 3px 3px var(--os-edge);
+}
+.os-intro .os-portrait {
   margin-bottom: 16px;
+}
+@media (max-height: 750px), (max-width: 600px) {
+  .os-intro .os-portrait {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    box-shadow: 2px 2px var(--os-edge);
+  }
 }
 .os-content h1 {
   font:
@@ -507,8 +519,7 @@ body:has(.yash-os) {
   .os-intro h1 {
     font-size: 54px;
   }
-  .os-wave {
-    font-size: 38px;
+  .os-intro .os-portrait {
     margin-bottom: 10px;
   }
   .os-content .os-lead {
@@ -529,7 +540,7 @@ body:has(.yash-os) {
 }
 @media (max-width: 760px) {
   .yash-os {
-    min-height: 603px;
+    min-height: 568px;
   }
   .os-menu {
     gap: 0 14px;
@@ -616,8 +627,7 @@ body:has(.yash-os) {
   .os-intro h1 {
     font-size: clamp(39px, 11vw, 66px);
   }
-  .os-wave {
-    font-size: 42px;
+  .os-intro .os-portrait {
     margin-bottom: 12px;
   }
   .os-actions {
@@ -654,6 +664,25 @@ body:has(.yash-os) {
   .os-hills {
     width: 145%;
     left: -22%;
+  }
+}
+@media (max-width: 760px) and (max-height: 640px) {
+  .os-intro .os-portrait {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 8px;
+  }
+  .os-content.os-intro {
+    padding-block: 12px;
+  }
+  .os-intro .os-actions {
+    margin-top: 12px;
+  }
+  .os-shortcuts {
+    padding-bottom: 6px;
+  }
+  .os-window {
+    max-height: calc(100% - 20px);
   }
 }
 @media (max-width: 380px) {
@@ -773,8 +802,7 @@ body:has(.yash-os) {
     .os-bar svg,
     .os-task svg,
     .os-brand svg,
-    .os-start svg,
-    .os-splash svg
+    .os-start svg
   ) {
   color: #151327;
 }
@@ -861,15 +889,14 @@ body:has(.yash-os) {
   gap: 18px;
   font: 500 14px var(--os-mono);
 }
-.os-splash svg {
-  width: 85px;
-  height: 85px;
-  filter: drop-shadow(3px 4px 0 var(--os-edge));
-  animation: os-launch 0.52s cubic-bezier(0.2, 0.85, 0.35, 1.26) both;
+.os-splash .os-portrait {
+  width: 88px;
+  height: 88px;
+  animation: os-launch 0.32s cubic-bezier(0.2, 0.85, 0.35, 1.26) both;
 }
 .os-splash strong {
   font:
-    850 clamp(48px, 8vw, 76px)/1 "Manrope Variable",
+    850 clamp(38px, 7vw, 64px)/1 "Manrope Variable",
     Arial,
     sans-serif;
   letter-spacing: -0.065em;
@@ -890,7 +917,7 @@ body:has(.yash-os) {
     var(--os-ink) 0 12px,
     transparent 12px 15px
   );
-  animation: os-load 1.05s steps(15) 0.12s both;
+  animation: os-load 0.61s steps(15) 0.06s both;
 }
 .os-boot button {
   position: absolute;
@@ -905,7 +932,7 @@ body:has(.yash-os) {
 @keyframes os-launch {
   from {
     opacity: 0;
-    transform: translateY(15px) rotate(-70deg) scale(0.42);
+    transform: translateY(10px) scale(0.88);
   }
   to {
     opacity: 1;
@@ -914,10 +941,10 @@ body:has(.yash-os) {
 }
 @keyframes os-load {
   0% {
-    width: 0;
+    clip-path: inset(0 100% 0 0);
   }
   100% {
-    width: 100%;
+    clip-path: inset(0);
   }
 }
 .os-swatches {
@@ -1162,7 +1189,7 @@ body:has(.yash-os) {
 }
 @media (prefers-reduced-motion: reduce) {
   .os-progress i,
-  .os-splash svg {
+  .os-splash .os-portrait {
     animation: none;
   }
 }
@@ -1171,9 +1198,6 @@ body:has(.yash-os) {
   .os-boot {
     display: none;
   }
-}
-.os-intro .os-wave {
-  font-family: system-ui, sans-serif;
 }
 .os-window {
   contain: layout paint;

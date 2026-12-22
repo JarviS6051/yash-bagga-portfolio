@@ -27,7 +27,9 @@ test("server-renders the desktop homepage and project fallback", async () => {
     html,
     /<title>Yash Bagga — Software Engineer Portfolio<\/title>/i,
   );
-  assert.match(html, /Yash OS/);
+  assert.match(html, /Starting Yash OS/);
+  assert.match(html, /<strong>Yash Bagga<\/strong>/);
+  assert.equal(html.match(/<img[^>]+src="\/yash-bagga\.webp"/g)?.length, 2);
   assert.match(html, /README.txt/);
   assert.match(html, /I’m a backend engineer in Delhi/);
   assert.match(html, /Terminal/);
