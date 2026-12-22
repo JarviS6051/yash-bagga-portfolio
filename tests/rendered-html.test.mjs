@@ -1,5 +1,37 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFileSync } from "node:fs";
+
+function assertShareImage(html) {
+  const tags = html.match(/<meta\b[^>]+>/gi) ?? [];
+  const values = (key) =>
+    tags
+      .filter(
+        (tag) =>
+          tag.includes(`property="${key}"`) || tag.includes(`name="${key}"`),
+      )
+      .map((tag) => tag.match(/content="([^"]*)"/)?.[1]);
+  const images = values("og:image");
+  assert.equal(images.length, 1);
+  assert.deepEqual(values("twitter:image"), images);
+  const url = new URL(images[0]);
+  assert.equal(
+    url.origin,
+    "https://yash-bagga-backend-portfolio-lac.vercel.app",
+  );
+  assert.match(url.pathname, /^\/og-yash-desktop-[a-f0-9]+\.png$/);
+  const png = readFileSync(
+    new URL("../public" + url.pathname, import.meta.url),
+  );
+  assert.equal(png.readUInt32BE(16), 1200);
+  assert.equal(png.readUInt32BE(20), 630);
+  assert.deepEqual(values("og:image:width"), ["1200"]);
+  assert.deepEqual(values("og:image:height"), ["630"]);
+  assert.deepEqual(values("og:image:type"), ["image/png"]);
+  assert.ok(
+    png.equals(readFileSync(new URL("../public/og.png", import.meta.url))),
+  );
+}
 
 async function render(path = "/") {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
@@ -23,6 +55,7 @@ test("server-renders the desktop homepage and project fallback", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
+  assertShareImage(html);
   assert.match(
     html,
     /<title>Yash Bagga — Software Engineer Portfolio<\/title>/i,
@@ -67,6 +100,7 @@ for (const [slug, expected, demo] of [
     const response = await render(`/work/${slug}`);
     assert.equal(response.status, 200);
     const html = await response.text();
+    assertShareImage(html);
     assert.match(html, new RegExp(expected));
     assert.match(html, /Trace the system/);
     assert.match(html, new RegExp(demo));

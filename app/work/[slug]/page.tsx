@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseStudyPage } from "@/components/case-study/case-study-page";
+import { shareImage } from "@/config/site";
 import { caseStudies } from "@/data/case-studies";
 import { getCaseStudy } from "@/lib/portfolio";
 
@@ -25,7 +26,7 @@ export async function generateMetadata({
       title: `${entry.project.title} — Engineering case study`,
       description: entry.study.summary,
       url: `/work/${slug}`,
-      images: ["/og.png"],
+      images: [shareImage],
     },
   };
 }
