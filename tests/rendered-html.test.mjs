@@ -124,6 +124,16 @@ for (const [slug, expected, demo] of [
     const html = await response.text();
     assertTabIcons(html);
     assertShareImage(html);
+    assert.match(html, /class="yash-os mac"/);
+    assert.match(html, /role="switch"/);
+    assert.match(html, /data-page="study"/);
+    assert.match(html, /aria-label="Case study sections"/);
+    assert.match(html, /href="\/#work"/);
+    assert.match(
+      html,
+      new RegExp('href="/work/' + (slug === "repex" ? "exkuu" : "repex") + '"'),
+    );
+    assert.doesNotMatch(html, /site-header|site-footer|wm-case/);
     assert.match(html, new RegExp(expected));
     assert.match(html, /Trace the system/);
     assert.match(html, new RegExp(demo));

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Desktop } from "@/app/desktop/desktop";
 import { CaseStudyPage } from "@/components/case-study/case-study-page";
 import { shareImage } from "@/config/site";
 import { caseStudies } from "@/data/case-studies";
@@ -39,5 +40,12 @@ export default async function WorkPage({
   const { slug } = await params;
   const entry = getCaseStudy(slug);
   if (!entry) notFound();
-  return <CaseStudyPage project={entry.project} study={entry.study} />;
+  return (
+    <Desktop
+      study={{
+        slug,
+        content: <CaseStudyPage project={entry.project} study={entry.study} />,
+      }}
+    />
+  );
 }

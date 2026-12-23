@@ -5,7 +5,7 @@ export const caseStudies: CaseStudy[] = [
     projectSlug: "repex",
     kicker: "Reliability under real-world failure",
     summary:
-      "Repex is a medical record intelligence platform designed as a system, not a demo: owner-scoped data, private storage, durable work, secure identity, and explicit account lifecycle controls.",
+      "Repex lets people store medical records privately and request AI analysis. Each user controls access to their records, and background jobs can resume after a failure.",
     challenge:
       "Medical uploads and AI analysis cross slow, failure-prone boundaries. The product needed to protect private data while ensuring that retries, process crashes, duplicate delivery, or delayed model responses could not corrupt state.",
     ownership:
@@ -35,7 +35,7 @@ export const caseStudies: CaseStudy[] = [
     demo: {
       kind: "job-lifecycle",
       sectionLabel: "// FAILURE PATH",
-      sectionHeading: "Step through a failed job.",
+      sectionHeading: "How a failed job recovers",
       title: "Follow a durable job",
       description:
         "Advance a medical-analysis job through the recovery path. Each transition is persisted, bounded, and safe to resume.",
@@ -129,7 +129,7 @@ export const caseStudies: CaseStudy[] = [
     projectSlug: "exkuu",
     kicker: "One product, three prediction contracts",
     summary:
-      "ExKuu estimates compensation for salaried professionals, freelancers, and students while preserving role-specific profiles, explanations, valuation history, and contribution state.",
+      "ExKuu estimates compensation for salaried professionals, freelancers, and students. Each group has its own prediction model, with explanations and a history of past estimates.",
     challenge:
       "Three user types meant three forms, database shapes, feature pipelines, model artifacts, and response contracts. A silent mismatch anywhere in that chain could make a plausible-looking prediction wrong.",
     ownership:
@@ -156,10 +156,10 @@ export const caseStudies: CaseStudy[] = [
     demo: {
       kind: "role-contracts",
       sectionLabel: "// ROLE CONTRACTS",
-      sectionHeading: "Compare the three role contracts.",
+      sectionHeading: "How estimates change by role",
       title: "Inspect three prediction contracts",
       description:
-        "Switch roles to see how the product keeps input, model, explanation, and persistence contracts aligned.",
+        "Choose a role to see which inputs the model uses, how it explains each estimate, and what the app saves.",
       roles: [
         {
           id: "salaried",
@@ -187,7 +187,7 @@ export const caseStudies: CaseStudy[] = [
         },
       ],
       limitation:
-        "Demonstration only: the current model artifacts use synthetic training data and do not retrain from live users.",
+        "This demo uses models trained on synthetic data. User activity does not retrain them.",
     },
     sections: [
       {

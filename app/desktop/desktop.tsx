@@ -139,6 +139,7 @@ function TrafficLight({ action }: { action: keyof typeof trafficLights }) {
 }
 
 function DesktopWindow({
+  isStudy,
   mac,
   win,
   open,
@@ -150,6 +151,7 @@ function DesktopWindow({
   zoom,
   children,
 }: {
+  isStudy: boolean;
   mac: boolean;
   open: (p: Screen) => void;
   resumeUrl: string;
@@ -162,6 +164,7 @@ function DesktopWindow({
   children: ReactNode;
 }) {
   const { large, page, minimized } = win;
+  const title = isStudy ? titleFor(page) + " — Case study" : titleFor(page);
   const [offset] = useState(() => ({
     x: [0, 140, -150, 56, -64][slot % 5],
     y: [0, -52, 54, 32, -36][slot % 5],
@@ -194,9 +197,11 @@ function DesktopWindow({
     <section
       className={`os-window${large ? " os-large" : ""}`}
       id={"win-" + page}
-      aria-label={titleFor(page)}
+      aria-label={title}
       data-active={active}
-      data-page={typeof page === "number" ? "project" : page}
+      data-page={
+        isStudy ? "study" : typeof page === "number" ? "project" : page
+      }
       hidden={minimized}
       style={
         {
@@ -228,6 +233,7 @@ function DesktopWindow({
               ? "About Me"
               : titleFor(page).replace(".txt", "")
             : titleFor(page)}
+          {isStudy && <span className="study-suffix"> — Case study</span>}
         </strong>
         <div
           className="window-buttons"
@@ -303,13 +309,18 @@ const modeKey = "yash-os-layout";
 const themeKey = "yash-os-theme";
 export function Desktop({
   resumeUrl = siteConfig.resumeUrl,
+  study,
   siteUrl = "",
 }: {
   resumeUrl?: string;
+  study?: { slug: string; content: ReactNode };
   siteUrl?: string;
 }) {
+  const studyPage = study
+    ? library.findIndex((p) => p.slug === study.slug)
+    : -1;
   const [windows, dispatch] = useReducer(windowReducer, [
-    makeWindow("home", 1),
+    makeWindow(studyPage >= 0 ? studyPage : "home", 1),
   ]);
   const active = frontmost(windows);
   const [theme, setTheme] = useState<Theme>("Meadow");
@@ -424,7 +435,11 @@ export function Desktop({
       const win = document.getElementById("win-" + page);
       win
         ?.querySelector<HTMLElement>(
-          page === "terminal" ? "input" : ".os-content",
+          page === "terminal"
+            ? "input"
+            : page === studyPage
+              ? ".study-pane"
+              : ".os-content",
         )
         ?.focus({ preventScroll: true });
     });
@@ -435,6 +450,10 @@ export function Desktop({
     focus(page);
   }
   function hide(page: Screen, close: boolean) {
+    if (close && page === studyPage && windows.length === 1) {
+      window.location.assign("/#work");
+      return;
+    }
     dispatch({ type: close ? "close" : "minimize", page });
     focus(frontmost(windows.filter((w) => w.page !== page)));
   }
@@ -556,6 +575,7 @@ export function Desktop({
             const { page } = win;
             return (
               <DesktopWindow
+                isStudy={page === studyPage}
                 mac={mac}
                 open={open}
                 resumeUrl={resumeUrl}
@@ -569,7 +589,9 @@ export function Desktop({
                 hide={(close) => hide(page, close)}
                 zoom={() => dispatch({ type: "zoom", page })}
               >
-                {page === "terminal" ? (
+                {page === studyPage && study ? (
+                  study.content
+                ) : page === "terminal" ? (
                   <Suspense
                     fallback={<span role="status">Opening terminal…</span>}
                   >

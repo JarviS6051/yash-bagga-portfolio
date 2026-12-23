@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import "./fonts.css";
+import "./desktop/desktop.css";
+import "./desktop/shell.css";
+import "./desktop/controls.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import { shareImage, siteConfig } from "@/config/site";

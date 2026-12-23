@@ -1,6 +1,5 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import type { ArchitectureStep } from "@/types/portfolio";
@@ -8,7 +7,6 @@ import type { ArchitectureStep } from "@/types/portfolio";
 export function ArchitectureExplorer({ steps }: { steps: ArchitectureStep[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const prefersReducedMotion = useReducedMotion();
   const active = steps[activeIndex];
 
   function selectWithKeyboard(
@@ -61,26 +59,19 @@ export function ArchitectureExplorer({ steps }: { steps: ArchitectureStep[] }) {
           </button>
         ))}
       </div>
-      <AnimatePresence mode="wait">
-        <motion.div
-          animate={{ opacity: 1, y: 0 }}
-          aria-labelledby={`architecture-tab-${activeIndex}`}
-          className="architecture-explorer__detail"
-          exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
-          id="architecture-panel"
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-          key={active.label}
-          role="tabpanel"
-          tabIndex={0}
-          transition={{ duration: 0.25 }}
-        >
-          <span>
-            ACTIVE COMPONENT / {String(activeIndex + 1).padStart(2, "0")}
-          </span>
-          <h3>{active.label}</h3>
-          <p>{active.detail}</p>
-        </motion.div>
-      </AnimatePresence>
+      <div
+        aria-labelledby={`architecture-tab-${activeIndex}`}
+        className="architecture-explorer__detail"
+        id="architecture-panel"
+        role="tabpanel"
+        tabIndex={0}
+      >
+        <span>
+          Component {activeIndex + 1} of {steps.length}
+        </span>
+        <h3>{active.label}</h3>
+        <p>{active.detail}</p>
+      </div>
     </div>
   );
 }

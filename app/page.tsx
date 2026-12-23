@@ -1,7 +1,4 @@
 import { Desktop } from "./desktop/desktop";
-import "./desktop/desktop.css";
-import "./desktop/shell.css";
-import "./desktop/controls.css";
 import { projects } from "@/data/projects";
 import { profile } from "@/data/profile";
 import { siteConfig } from "@/config/site";

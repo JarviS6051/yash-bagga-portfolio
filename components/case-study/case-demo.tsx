@@ -1,11 +1,9 @@
 "use client";
 import { Glyph } from "@/components/ui/glyph";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import type { CaseStudyDemo } from "@/types/portfolio";
-import { TechnicalFrame } from "@/components/ui/technical-frame";
 
 export function CaseDemo({
   demo,
@@ -29,24 +27,16 @@ function JobLifecycle({
   compact: boolean;
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const prefersReducedMotion = useReducedMotion();
   const active = demo.stages[activeIndex];
   const complete = activeIndex === demo.stages.length - 1;
 
   return (
-    <TechnicalFrame
-      className={compact ? "case-demo case-demo--compact" : "case-demo"}
-      label="[ DURABLE JOB ]"
-      index="SIM.01"
-    >
+    <div className={compact ? "case-demo case-demo--compact" : "case-demo"}>
       <div className="case-demo__heading">
         <div>
           <h3>{demo.title}</h3>
           <p>{demo.description}</p>
         </div>
-        <span className="case-demo__live">
-          <i /> deterministic
-        </span>
       </div>
       <div aria-label="Job lifecycle stages" className="lifecycle" role="group">
         {demo.stages.map((stage, index) => (
@@ -66,21 +56,11 @@ function JobLifecycle({
           </button>
         ))}
       </div>
-      <AnimatePresence mode="wait">
-        <motion.div
-          animate={{ opacity: 1, y: 0 }}
-          aria-live="polite"
-          className="case-demo__readout"
-          exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-          key={active.id}
-          transition={{ duration: 0.25 }}
-        >
-          <span>{active.signal}</span>
-          <strong>{active.label}</strong>
-          <p>{active.detail}</p>
-        </motion.div>
-      </AnimatePresence>
+      <div aria-live="polite" className="case-demo__readout">
+        <span>{active.signal}</span>
+        <strong>{active.label}</strong>
+        <p>{active.detail}</p>
+      </div>
       <div className="case-demo__controls">
         <button
           className="demo-button demo-button--primary"
@@ -100,7 +80,7 @@ function JobLifecycle({
           </button>
         ) : null}
       </div>
-    </TechnicalFrame>
+    </div>
   );
 }
 
@@ -113,7 +93,6 @@ function RoleContracts({
 }) {
   const [activeId, setActiveId] = useState(demo.roles[0].id);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const prefersReducedMotion = useReducedMotion();
   const active =
     demo.roles.find((role) => role.id === activeId) ?? demo.roles[0];
   const fields = [
@@ -147,20 +126,12 @@ function RoleContracts({
   }
 
   return (
-    <TechnicalFrame
-      accent="coral"
-      className={compact ? "case-demo case-demo--compact" : "case-demo"}
-      label="[ ROLE CONTRACTS ]"
-      index="SIM.02"
-    >
+    <div className={compact ? "case-demo case-demo--compact" : "case-demo"}>
       <div className="case-demo__heading">
         <div>
           <h3>{demo.title}</h3>
           <p>{demo.description}</p>
         </div>
-        <span className="case-demo__live">
-          <i /> explicit contracts
-        </span>
       </div>
       <div aria-label="Prediction role" className="role-tabs" role="tablist">
         {demo.roles.map((role, index) => (
@@ -182,31 +153,24 @@ function RoleContracts({
           </button>
         ))}
       </div>
-      <AnimatePresence mode="wait">
-        <motion.div
-          animate={{ opacity: 1, y: 0 }}
-          aria-labelledby={`role-tab-${active.id}`}
-          className="contract-flow"
-          exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
-          id="role-panel"
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-          key={active.id}
-          role="tabpanel"
-          tabIndex={0}
-          transition={{ duration: 0.28 }}
-        >
-          {fields.map(([label, value]) => (
-            <div className="contract-flow__step" key={label}>
-              <span>{label}</span>
-              <p>{value}</p>
-            </div>
-          ))}
-        </motion.div>
-      </AnimatePresence>
+      <div
+        aria-labelledby={`role-tab-${active.id}`}
+        className="contract-flow"
+        id="role-panel"
+        role="tabpanel"
+        tabIndex={0}
+      >
+        {fields.map(([label, value]) => (
+          <div className="contract-flow__step" key={label}>
+            <span>{label}</span>
+            <p>{value}</p>
+          </div>
+        ))}
+      </div>
       <p className="case-demo__limitation">
         <span aria-hidden="true">!</span>
         {demo.limitation}
       </p>
-    </TechnicalFrame>
+    </div>
   );
 }
